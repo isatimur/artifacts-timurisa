@@ -1,0 +1,9 @@
+[
+  { "slug": "food-events", "name": "Food & events", "blurb": "Menus, tickets, invitations and seating for the day itself.", "items": ["menu-md", "recipe-md", "poster-md", "badge-md", "ticket-md", "seating-md", "invitation-md", "voucher-md", "mealplan-md", "envelope-md", "program-md", "greetingcard-md", "postcard-md", "setlist-md"] },
+  { "slug": "business", "name": "Business", "blurb": "Invoices, proposals, sheets and minutes for daily work.", "items": ["invoice-md", "resume-md", "bizcard-md", "letter-md", "catalog-md", "onepager-md", "proposal-md", "ratecard-md", "receipt-md", "datasheet-md", "pressrelease-md", "agenda-md", "minutes-md", "portfolio-md", "label-md"] },
+  { "slug": "education", "name": "Education", "blurb": "Worksheets, flashcards and rubrics for classes and study.", "items": ["certificate-md", "flashcard-md", "worksheet-md", "rubric-md", "syllabus-md", "cheatsheet-md", "chorechart-md"] },
+  { "slug": "print-craft", "name": "Print & craft", "blurb": "Things you cut, fold, stitch or stick.", "items": ["zine-md", "sticker-md", "bookmark-md", "stitchchart-md", "brochure-md", "sign-md", "familytree-md"] },
+  { "slug": "games-puzzles", "name": "Games & puzzles", "blurb": "Cards, grids and brackets for the table.", "items": ["cardgame-md", "crossword-md", "wordsearch-md", "bingo-md", "bracket-md", "scoresheet-md"] },
+  { "slug": "travel-time", "name": "Travel & time", "blurb": "Plans, schedules and calendars.", "items": ["itinerary-md", "timetable-md", "timeline-md", "calendar-md", "planner-md", "checklist-md"] },
+  { "slug": "writing-publishing", "name": "Writing & publishing", "blurb": "Covers, newsletters, comics and long reads.", "items": ["bookcover-md", "newsletter-md", "comic-md", "storyboard-md", "infographic-md", "whitepaper-md", "songbook-md", "fieldguide-md"] }
+]

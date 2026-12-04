@@ -1,0 +1,9 @@
+{
+  "name": "artifacts-timurisa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "thumbs": "node tools/thumbs.mjs"
+  }
+}
