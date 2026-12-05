@@ -81,6 +81,9 @@ const footer = `<footer class="foot">
 </footer>
 `
 
+// Drawn arrow for outbound links; same stroke as the brand mark.
+const arrow = '<svg class="out" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>'
+
 function card(p) {
   const site = `https://isatimur.github.io/${p.name}/`
   const repo = `${GH}/${p.name}`
@@ -90,10 +93,10 @@ function card(p) {
   return `<li class="plate" data-search="${esc(hay)}">
   <a class="plate-img" href="${site}" tabindex="-1" aria-hidden="true"><img src="/thumbs/${p.name}.jpg" width="640" height="320" loading="lazy" decoding="async" alt=""></a>
   <div class="plate-body">
-    <h3>${esc(p.name)}</h3>
+    <h3><a href="${site}">${esc(p.name)}</a></h3>
     <p>${esc(tagline(p))}</p>
-    <div class="plate-links"><a href="${site}" aria-label="${esc(p.name)} site">Site</a><a href="${repo}" aria-label="${esc(p.name)} on GitHub">GitHub</a></div>
-    <button class="copy" type="button" data-cmd="${esc(cmd)}" data-name="${esc(p.name)}" aria-label="Copy install command for ${esc(p.name)}"><code>${esc(cmd)}</code><span class="copy-state" aria-hidden="true">Copy</span></button>
+    <div class="plate-links"><a href="${site}" aria-label="${esc(p.name)} site">Site${arrow}</a><a href="${repo}" aria-label="${esc(p.name)} on GitHub">GitHub${arrow}</a></div>
+    <button class="copy" type="button" data-cmd="${esc(cmd)}" data-name="${esc(p.name)}" aria-label="Copy install command for ${esc(p.name)}"><code><span>npx skills add</span> <span>isatimur/${esc(p.name)}</span></code><span class="copy-state" aria-hidden="true">Copy</span></button>
   </div>
 </li>`
 }
@@ -139,10 +142,12 @@ ${header}
     </div>
     <p class="count" id="count" role="status" aria-live="polite">Showing ${total} of ${total} skills.</p>
   </div>
-  <div class="chips" role="group" aria-label="Filter by category">
+</section>
+<nav class="chipbar" aria-label="Filter by category">
+  <div class="chips" role="group" aria-label="Categories">
       ${chips}
   </div>
-</section>
+</nav>
 
 <div class="catalogue" id="catalogue">
 ${sections}

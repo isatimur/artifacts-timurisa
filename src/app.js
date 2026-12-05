@@ -46,10 +46,26 @@
     if (q.value !== state.q) q.value = state.q
   }
 
+  const bar = document.querySelector('.chipbar')
+  const catalogue = document.getElementById('catalogue')
   chips.forEach((c) => c.addEventListener('click', () => {
     state.cat = c.dataset.cat
     writeHash(); apply()
+    c.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    // From deep in the list, a new filter starts the visitor at the top of its results.
+    if (catalogue.getBoundingClientRect().top < bar.offsetHeight) {
+      scrollTo({ top: scrollY + catalogue.getBoundingClientRect().top - bar.offsetHeight })
+    }
   }))
+  // Shadow under the category row only while it floats over the plates.
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-stuck', e.intersectionRatio < 1),
+    { threshold: 1, rootMargin: '-1px 0px 0px 0px' }).observe(bar)
+  // "/" jumps to search, as on most catalogues.
+  addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return
+    if (e.target.closest('input, textarea, [contenteditable]')) return
+    e.preventDefault(); q.focus(); q.select()
+  })
   q.addEventListener('input', () => {
     state.q = q.value.trim()
     writeHash(); apply()
