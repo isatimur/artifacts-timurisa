@@ -47,6 +47,7 @@ const head = (title, desc, path, extra = '') => `<!doctype html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${path}">
+<link rel="alternate" type="application/json" href="/skills.json" title="All skills as JSON">
 <meta name="theme-color" content="#eceee8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/big-shoulders-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,9 +78,13 @@ const header = `<header class="top">
 `
 
 const footer = `<footer class="foot">
-  <p>Made by <a href="https://timurisa.com">Timur Isachenko</a>. Source on <a href="${GH}">github.com/isatimur</a>.</p>
+  <p>Made by <a href="https://timurisa.com">Timur Isachenko</a>. Source on <a href="${GH}">github.com/isatimur</a>. For agents: <a href="/llms.txt">llms.txt</a> and <a href="/skills.json">skills.json</a>.</p>
 </footer>
 `
+
+// Card image: WebP at 400 and 640 px, JPEG fallback. tools/thumbs.mjs writes all three.
+const CARD_SIZES = '(min-width: 1040px) 400px, (min-width: 720px) 46vw, 92vw'
+const thumb = (name, sizes, attrs) => `<picture><source type="image/webp" srcset="/thumbs/${name}-400.webp 400w, /thumbs/${name}.webp 640w" sizes="${sizes}"><img src="/thumbs/${name}.jpg" width="640" height="320" ${attrs}decoding="async" alt=""></picture>`
 
 // Drawn arrow for outbound links; same stroke as the brand mark.
 const arrow = '<svg class="out" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>'
@@ -91,7 +96,7 @@ function card(p) {
   const cat = seen.get(p.name)
   const hay = [p.name, p.description, ...(p.topics || [])].join(' ').toLowerCase()
   return `<li class="plate" data-search="${esc(hay)}">
-  <a class="plate-img" href="${site}" tabindex="-1" aria-hidden="true"><img src="/thumbs/${p.name}.jpg" width="640" height="320" loading="lazy" decoding="async" alt=""></a>
+  <a class="plate-img" href="${site}" tabindex="-1" aria-hidden="true">${thumb(p.name, CARD_SIZES, 'loading="lazy" ')}</a>
   <div class="plate-body">
     <h3><a href="${site}">${esc(p.name)}</a></h3>
     <p>${esc(tagline(p))}</p>
@@ -113,7 +118,7 @@ ${c.items.map((n) => card(byName.get(n))).join('\n')}
   </ul>
 </section>`).join('\n')
 
-const mosaic = mosaicNames.map((n) => `<li><img src="/thumbs/${n}.jpg" width="640" height="320" decoding="async" alt=""></li>`).join('')
+const mosaic = mosaicNames.map((n) => `<li>${thumb(n, '(min-width: 1040px) 220px, (min-width: 600px) 25vw, 50vw', '')}</li>`).join('')
 
 const demo = 'menu-md'
 const index = head(
@@ -212,4 +217,37 @@ cpSync(join(root, 'src/style.css'), join(dist, 'style.css'))
 cpSync(join(root, 'src/app.js'), join(dist, 'app.js'))
 writeFileSync(join(dist, 'index.html'), index)
 writeFileSync(join(dist, '404.html'), notFound)
+
+// Machine-readable index, so an agent can pick the right skill for a task.
+const entries = categories.flatMap((c) => c.items.map((n) => {
+  const p = byName.get(n)
+  return {
+    name: p.name, category: c.name, summary: tagline(p), topics: p.topics || [],
+    site: `https://isatimur.github.io/${p.name}/`, repo: `${GH}/${p.name}`,
+    install: {
+      skills: `npx skills add isatimur/${p.name}`,
+      claudePlugin: [`/plugin marketplace add isatimur/${p.name}`, `/plugin install ${p.name}@${p.name}`],
+      cli: `npx github:isatimur/${p.name} help`,
+    },
+  }
+}))
+writeFileSync(join(dist, 'skills.json'), JSON.stringify({ name: 'Artifacts', site: SITE, count: total, skills: entries }, null, 2) + '\n')
+
+const llms = `# Artifacts
+
+> ${total} open-source agent skills. Each one turns Markdown or YAML into a printable document (HTML, print to PDF). Each skill is a Claude Code plugin, a skills.sh skill and a zero-dependency Node CLI.
+
+Pick the skill whose summary matches the user's document, then install it:
+- Any agent that reads skills: \`npx skills add isatimur/<name>\`
+- Claude Code: \`/plugin marketplace add isatimur/<name>\`, then \`/plugin install <name>@<name>\`
+- No install: \`npx github:isatimur/<name> help\`
+
+The same list as JSON: ${SITE}/skills.json
+
+${categories.map((c) => `## ${c.name}\n\n${c.items.map((n) => `- [${n}](https://isatimur.github.io/${n}/): ${tagline(byName.get(n))}`).join('\n')}`).join('\n\n')}
+`
+writeFileSync(join(dist, 'llms.txt'), llms)
+
+writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>\n`)
 console.log(`Built ${total} products in ${categories.length} categories -> dist/`)

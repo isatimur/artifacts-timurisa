@@ -28,8 +28,16 @@ Open `dist/index.html` through any static server, for example `python3 -m http.s
 
 1. Add the product to `data/products.json` (`name`, `description`, `topics`, `created`).
 2. Add its name to one category in `data/categories.json`. The build stops if a product has no category, sits in two, or is unknown.
-3. Make its card image: `npm run thumbs`. This reads `~/Dev/<name>/site/og.png` and writes `public/thumbs/<name>.jpg`. It uses macOS `sips`, so run it on a Mac and commit the images.
-4. Run `npm run build` and check the page.
+3. Make its card images: `npm run thumbs`. This reads `~/Dev/<name>/site/og.png` and writes three files to `public/thumbs/`: a 640 px JPEG fallback and WebP at 640 and 400 px. It needs macOS `sips` and `cwebp`, so run it on a Mac and commit the images.
+4. Redraw the social image with the new count: `npm run og`. It needs Playwright; point `PLAYWRIGHT_PATH` at an install if it is not in this folder.
+5. Run `npm run build` and check the page.
+
+## For agents
+
+The build also writes two machine-readable lists, so an agent can choose a skill for the user's task:
+
+- [`/llms.txt`](https://artifacts.timurisa.com/llms.txt): every skill by category, with one line each and the install commands.
+- [`/skills.json`](https://artifacts.timurisa.com/skills.json): the same data as JSON, with site, repository, topics and install commands for each skill.
 
 ## Layout
 
@@ -39,7 +47,7 @@ Open `dist/index.html` through any static server, for example `python3 -m http.s
 | `data/` | Products and categories |
 | `src/style.css`, `src/app.js` | Styles, plus the filter, search and copy script |
 | `public/` | Fonts, card images, favicon and social image |
-| `tools/` | Card-image script and the social-image source |
+| `tools/` | Card-image and social-image scripts (`thumbs.mjs`, `og.mjs`, `og.html`) |
 
 ## Deploy
 

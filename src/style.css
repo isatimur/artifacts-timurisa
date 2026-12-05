@@ -20,6 +20,7 @@
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body);overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
+picture{display:contents}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{color:var(--spot)}
 ::selection{background:var(--spot);color:#fff}
