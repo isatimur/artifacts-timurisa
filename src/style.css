@@ -108,19 +108,24 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
 .group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--ink);margin-bottom:1.5rem}
 .group-head h2{font-size:clamp(2rem,6vw,3rem)}
 .group-head p{margin:0;color:var(--ink-2)}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.5rem}
-.plate{display:flex;flex-direction:column;background:#fbfbf8;border:1px solid var(--ink);transition:border-color .15s,box-shadow .2s}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1.25rem}
+.plate{position:relative;display:flex;flex-direction:column;background:#fbfbf8;border:1px solid var(--ink);transition:border-color .15s,box-shadow .2s}
 .plate:hover{border-color:var(--spot);box-shadow:0 10px 24px -14px rgba(20,22,27,.45)}
-.plate-img{display:block;border-bottom:1px solid var(--ink);background:var(--paper-2);aspect-ratio:2/1}
-.plate-img img{width:100%;height:100%;object-fit:cover}
-.plate-body{display:flex;flex-direction:column;gap:.5rem;padding:1rem 1rem 1rem;flex:1}
-.plate h3{font-size:1.9rem;letter-spacing:.02em;overflow-wrap:anywhere}
+.plate-img{display:block;border-bottom:1px solid var(--ink);background:var(--paper-2);aspect-ratio:2/1;overflow:hidden}
+.plate-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.plate:hover .plate-img img{transform:scale(1.03)}
+.plate-body{display:flex;flex-direction:column;gap:.4rem;padding:.85rem .9rem .9rem;flex:1}
+.plate h3{font-size:1.55rem;letter-spacing:.02em;overflow-wrap:anywhere;display:flex;align-items:center;gap:.5rem}
 .plate h3 a{text-decoration:none}
+/* The name link covers the card, so the whole plate opens the skill page. The copy button sits above it. */
+.plate h3 a::after{content:"";position:absolute;inset:0}
 .plate h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
-.plate p{margin:0;font-size:.97rem;line-height:1.45;color:var(--ink-2);flex:1}
-.plate-links{display:flex;gap:.25rem;margin:.25rem -.5rem 0}
-.plate-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
-.plate-links .out{margin-left:.35rem;flex:none}
+.plate p{margin:0 0 .35rem;font-size:.95rem;line-height:1.45;color:var(--ink-2);flex:1}
+.plate .copy{position:relative;z-index:1;flex-wrap:nowrap;padding:.45rem .6rem;gap:.5rem}
+.plate .copy code{min-width:0;font-size:.74rem}
+.plate .copy-state{min-width:0;padding:.4rem .45rem}
+.new{flex:none;font:700 .7rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:.3rem .45rem;background:var(--spot);color:#fff}
+.out{margin-left:.4rem;flex:none}
 .copy{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:44px;padding:.5rem .75rem;text-align:left;background:var(--paper);color:var(--ink);border:1px dashed var(--ink);cursor:pointer;font:inherit}
 /* Two fixed lines: the verb, then the repo. A name never breaks at its hyphen. */
 .copy{flex-wrap:wrap}
@@ -157,6 +162,47 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
 .foot a{display:inline-block;padding:.75rem 0;font-weight:600}
 .lost{max-width:var(--max);margin:0 auto;padding:clamp(3rem,10vw,7rem) var(--gutter)}
 .lost p{max-width:32rem}
+
+/* skill page */
+.skill{max-width:var(--max);margin:0 auto;padding:1.25rem var(--gutter) 0}
+.crumb{margin:0 0 1.5rem;font-size:.95rem;color:var(--ink-2)}
+.crumb a{display:inline-block;padding:.6rem 0;font-weight:600;color:var(--ink)}
+.skill-head{display:grid;gap:2rem;align-items:start;padding-bottom:clamp(2rem,5vw,3.5rem)}
+.skill h1{font-size:clamp(2.8rem,9vw,5rem);overflow-wrap:anywhere;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+.skill h1 .new{font-size:.85rem;padding:.4rem .55rem}
+.skill .sub{max-width:38rem}
+.skill-shot{display:block;border:1px solid var(--ink);background:var(--paper-2);box-shadow:0 18px 40px -24px rgba(20,22,27,.55)}
+.skill-shot img{width:100%;aspect-ratio:2/1;object-fit:cover}
+.topics{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.topics li{font:400 .8rem/1 var(--mono);padding:.35rem .5rem;border:1px solid #9aa0a8;color:var(--ink-2)}
+.skill-install h2{margin-bottom:1.75rem;overflow-wrap:anywhere}
+.skill-install .copy{background:#0b0c0f;color:var(--paper);border-color:#6b707a;flex-wrap:nowrap;align-items:start}
+.skill-install .copy code{font-size:.85rem;min-width:0}
+/* Full commands here: wrap at spaces, and inside a name only when it cannot fit, rather than hide its end. */
+.skill-install .copy code span{white-space:normal;overflow-wrap:break-word}
+.skill-install .copy-state{background:transparent;color:var(--paper);border-color:#6b707a}
+.skill-install .copy:hover{border-color:var(--spot-on-ink)}
+.skill-install .copy:hover .copy-state{background:var(--paper);color:var(--ink)}
+.more{padding:clamp(2.5rem,6vw,4rem) 0 1rem}
+.more .group-head p a{font-weight:600}
+@media (min-width:1040px){
+  .skill-head{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem}
+}
+
+/* Phones: a compact list row per skill instead of a tall card, so 100 skills stay scrollable. */
+@media (max-width:599px){
+  .grid{gap:.75rem}
+  .plate{display:grid;grid-template-columns:7.5rem 1fr}
+  .plate-img{border-bottom:0;border-right:1px solid var(--ink);aspect-ratio:auto;height:100%}
+  .plate-body{padding:.65rem .75rem;gap:.25rem}
+  .plate h3{font-size:1.3rem}
+  .plate p{font-size:.9rem;line-height:1.35;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .grid .plate .copy{display:none}
+  .skill-install{padding-inline:1rem}
+  .skill-install .box{padding:1rem}
+  .skill-install .copy{flex-wrap:wrap}
+  .skill-install .copy code{flex-basis:100%;font-size:.8rem}
+}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

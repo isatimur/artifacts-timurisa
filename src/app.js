@@ -1,6 +1,8 @@
 // Filter, search and copy. No dependencies. The page works without this file.
 (() => {
   const q = document.getElementById('q')
+  // Skill pages have copy buttons but no search.
+  if (q) {
   const chips = [...document.querySelectorAll('.chip')]
   const groups = [...document.querySelectorAll('.group')]
   const count = document.getElementById('count')
@@ -75,6 +77,8 @@
     writeHash(); apply(); q.focus()
   })
   addEventListener('hashchange', () => { readHash(); apply() })
+  readHash(); apply()
+  }
 
   // Copy buttons
   const announce = document.getElementById('announce')
@@ -109,6 +113,4 @@
       b.classList.remove('is-copied')
     }, 2000)
   })
-
-  readHash(); apply()
 })()
