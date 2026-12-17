@@ -89,21 +89,78 @@ const thumb = (name, sizes, attrs) => `<picture><source type="image/webp" srcset
 // Drawn arrow for outbound links; same stroke as the brand mark.
 const arrow = '<svg class="out" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>'
 
+// "New" marks the latest batch: skills made within 3 days of the newest one.
+const newest = Math.max(...products.map((p) => Date.parse(p.created)))
+const isNew = (p) => newest - Date.parse(p.created) < 3 * 864e5
+const page = (p) => `/skill/${p.name}`
+const newTag = (p) => (isNew(p) ? '<span class="new">New</span>' : '')
+
+const copyBtn = (cmd, name, lines) => `<button class="copy" type="button" data-cmd="${esc(cmd)}" data-name="${esc(name)}" aria-label="Copy install command for ${esc(name)}"><code>${lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</code><span class="copy-state" aria-hidden="true">Copy</span></button>`
+
 function card(p) {
-  const site = `https://isatimur.github.io/${p.name}/`
-  const repo = `${GH}/${p.name}`
-  const cmd = `npx skills add isatimur/${p.name}`
-  const cat = seen.get(p.name)
   const hay = [p.name, p.description, ...(p.topics || [])].join(' ').toLowerCase()
   return `<li class="plate" data-search="${esc(hay)}">
-  <a class="plate-img" href="${site}" tabindex="-1" aria-hidden="true">${thumb(p.name, CARD_SIZES, 'loading="lazy" ')}</a>
+  <a class="plate-img" href="${page(p)}" tabindex="-1" aria-hidden="true">${thumb(p.name, CARD_SIZES, 'loading="lazy" ')}</a>
   <div class="plate-body">
-    <h3><a href="${site}">${esc(p.name)}</a></h3>
+    <h3><a href="${page(p)}">${esc(p.name)}</a>${newTag(p)}</h3>
     <p>${esc(tagline(p))}</p>
-    <div class="plate-links"><a href="${site}" aria-label="${esc(p.name)} site">Site${arrow}</a><a href="${repo}" aria-label="${esc(p.name)} on GitHub">GitHub${arrow}</a></div>
-    <button class="copy" type="button" data-cmd="${esc(cmd)}" data-name="${esc(p.name)}" aria-label="Copy install command for ${esc(p.name)}"><code><span>npx skills add</span> <span>isatimur/${esc(p.name)}</span></code><span class="copy-state" aria-hidden="true">Copy</span></button>
+    ${copyBtn(`npx skills add isatimur/${p.name}`, p.name, ['npx skills add', `isatimur/${p.name}`])}
   </div>
 </li>`
+}
+
+// One page per skill: the picture, the full description and every way to install it.
+function skillPage(p) {
+  const c = seen.get(p.name)
+  const site = `https://isatimur.github.io/${p.name}/`
+  const repo = `${GH}/${p.name}`
+  // The rest of the description after the tagline, minus the boilerplate the install section already says.
+  const rest = p.description.replace(/^Agent skill[^:]*:\s*/i, '').split(/(?<=[.!?])\s+/).slice(1)
+    .filter((s) => !/agent skill|zero-dependency/i.test(s)).join(' ')
+  const more = c.items.filter((n) => n !== p.name).slice(0, 4).map((n) => byName.get(n))
+  const topics = (p.topics || []).filter((t) => !/^(agent-skills|claude-code|claude-skill|mcp)$/.test(t))
+  const box = (h, text, cmd, lines) => `<article class="box"><h3>${h}</h3><p>${text}</p>${copyBtn(cmd, p.name, lines)}</article>`
+  return head(
+    `${p.name}: ${tagline(p).replace(/\.$/, '')} | Artifacts`,
+    `${tagline(p)} An open-source agent skill and zero-dependency CLI.`,
+    page(p),
+    `<meta name="twitter:image" content="${site}og.png">\n`
+  ).replace(`${SITE}/og.png`, `${site}og.png`) + `<body>
+<a class="skip" href="#main">Skip to the skill</a>
+${header.replace('href="#skills"', 'href="/#skills"').replace('href="#install"', 'href="/#install"')}
+<main id="main" class="skill">
+  <p class="crumb"><a href="/">All skills</a> / <a href="/#c=${c.slug}">${esc(c.name)}</a></p>
+  <div class="skill-head">
+    <div>
+      <h1>${esc(p.name)}${newTag(p)}</h1>
+      <p class="lede">${esc(tagline(p))}</p>
+      ${rest ? `<p class="sub">${esc(rest)}</p>` : ''}
+      <p class="cta"><a class="btn" href="${site}">See examples${arrow}</a><a class="btn btn-quiet" href="${repo}">Source on GitHub${arrow}</a></p>
+      ${topics.length ? `<ul class="topics" aria-label="Topics">${topics.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    </div>
+    <a class="skill-shot" href="${site}" tabindex="-1" aria-hidden="true">${thumb(p.name, '(min-width: 1040px) 640px, 92vw', '')}</a>
+  </div>
+  <section class="install skill-install" aria-labelledby="install-h">
+    <h2 id="install-h">Install ${esc(p.name)}</h2>
+    <div class="install-grid">
+      ${box('Claude Code plugin', 'Add the repository as a marketplace, then install the plugin.', `/plugin marketplace add isatimur/${p.name}\n/plugin install ${p.name}@${p.name}`, [`/plugin marketplace add isatimur/${p.name}`, `/plugin install ${p.name}@${p.name}`])}
+      ${box('skills.sh', 'Add the skill to any agent that reads skills.', `npx skills add isatimur/${p.name}`, ['npx skills add', `isatimur/${p.name}`])}
+      ${box('Node CLI', 'Run it straight from GitHub. It has no dependencies.', `npx github:isatimur/${p.name} help`, [`npx github:isatimur/${p.name}`, 'help'])}
+    </div>
+  </section>
+  <section class="more" aria-labelledby="more-h">
+    <header class="group-head"><h2 id="more-h">More in ${esc(c.name)}</h2><p><a href="/#c=${c.slug}">All ${c.items.length}</a></p></header>
+    <ul class="grid">
+${more.map(card).join('\n')}
+    </ul>
+  </section>
+</main>
+${footer}
+<p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+<script src="/app.js" defer></script>
+</body>
+</html>
+`
 }
 
 const chips = [
@@ -217,13 +274,15 @@ cpSync(join(root, 'src/style.css'), join(dist, 'style.css'))
 cpSync(join(root, 'src/app.js'), join(dist, 'app.js'))
 writeFileSync(join(dist, 'index.html'), index)
 writeFileSync(join(dist, '404.html'), notFound)
+mkdirSync(join(dist, 'skill'), { recursive: true })
+for (const p of products) writeFileSync(join(dist, 'skill', `${p.name}.html`), skillPage(p))
 
 // Machine-readable index, so an agent can pick the right skill for a task.
 const entries = categories.flatMap((c) => c.items.map((n) => {
   const p = byName.get(n)
   return {
     name: p.name, category: c.name, summary: tagline(p), topics: p.topics || [],
-    site: `https://isatimur.github.io/${p.name}/`, repo: `${GH}/${p.name}`,
+    site: `https://isatimur.github.io/${p.name}/`, repo: `${GH}/${p.name}`, page: `${SITE}${page(p)}`,
     install: {
       skills: `npx skills add isatimur/${p.name}`,
       claudePlugin: [`/plugin marketplace add isatimur/${p.name}`, `/plugin install ${p.name}@${p.name}`],
@@ -249,5 +308,5 @@ ${categories.map((c) => `## ${c.name}\n\n${c.items.map((n) => `- [${n}](https://
 writeFileSync(join(dist, 'llms.txt'), llms)
 
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
-writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url></urlset>\n`)
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}/</loc></url>${products.map((p) => `<url><loc>${SITE}${page(p)}</loc></url>`).join('')}</urlset>\n`)
 console.log(`Built ${total} products in ${categories.length} categories -> dist/`)
