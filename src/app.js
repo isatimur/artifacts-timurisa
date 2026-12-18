@@ -1,5 +1,12 @@
 // Filter, search and copy. No dependencies. The page works without this file.
-(() => {
+// Loaded as a module; the tests import forms and has, so the page code runs only where there is a document.
+
+// A term matches as typed or as its singular, so "menus", "boxes" and "parties" find menu, box and party.
+// A double s stays ("glass", "pass"), and a derived form needs 3 letters, so short terms match only as typed.
+export const forms = (t) => [t, t.replace(/ies$/, 'y'), t.replace(/(ch|sh|x|ss)es$/, '$1'), t.replace(/([^s])s$/, '$1')]
+export const has = (hay, t) => forms(t).some((f, i) => (i === 0 || f.length > 2) && hay.includes(f))
+
+if (typeof document !== 'undefined') (() => {
   const q = document.getElementById('q')
   // Skill pages have copy buttons but no search.
   if (q) {
@@ -27,10 +34,6 @@
     const h = p.toString()
     history.replaceState(null, '', h ? '#' + h : location.pathname + location.search)
   }
-
-  // A term matches as typed or as its singular, so "menus", "boxes" and "parties" find menu, box and party.
-  const forms = (t) => [t, t.replace(/ies$/, 'y'), t.replace(/(ch|sh|x|ss)es$/, '$1'), t.replace(/s$/, '')]
-  const has = (hay, t) => forms(t).some((f, i) => (i === 0 || f.length > 2) && hay.includes(f))
 
   function apply() {
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean)

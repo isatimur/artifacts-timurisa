@@ -3,10 +3,11 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+// One Claude Code plugin marketplace for all products; its manifest is in the repo root and on the site.
+import { SITE, MARKET_NAME, MARKET_REPO, marketAdd, pluginInstall, alsoInstall, validateRelated } from './lib/related.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const dist = join(root, 'dist')
-const SITE = 'https://artifacts.timurisa.com'
 const GH = 'https://github.com/isatimur'
 
 const products = JSON.parse(readFileSync(join(root, 'data/products.json'), 'utf8'))
@@ -38,40 +39,11 @@ for (const m of market) {
 
 // Cross-references: each product names 3 of ours that pair with it, and optionally skills from the collections above.
 // Each "why" completes "Use it when ...". tools/related-skill-md.mjs writes the same data into every SKILL.md.
+// pointedAt holds what other skills say a product is for: search terms in the visitor's words ("packing list" finds checklist-md).
 const related = JSON.parse(readFileSync(join(root, 'data/related.json'), 'utf8'))
-const picks = new Map(market.map((m) => [m.repo, new Set(m.picks)]))
-const why = (s, where) => { if (typeof s !== 'string' || !s.trim() || /[.]$/.test(s)) throw new Error(`${where}: "why" must be a phrase without a final full stop`) }
-for (const n of Object.keys(related)) if (!byName.has(n)) throw new Error(`Unknown product in related: ${n}`)
-for (const p of products) {
-  const r = related[p.name]
-  if (!r) throw new Error(`No related entry for ${p.name}`)
-  for (const k of Object.keys(r)) if (k !== 'pairs' && k !== 'also') throw new Error(`related.${p.name} has unknown key ${k}`)
-  const names = Object.keys(r.pairs || {})
-  if (names.length !== 3) throw new Error(`related.${p.name} needs exactly 3 pairs`)
-  for (const n of names) {
-    if (n === p.name) throw new Error(`related.${p.name} pairs with itself`)
-    if (!byName.has(n)) throw new Error(`related.${p.name} pairs with unknown ${n}`)
-    why(r.pairs[n], `related.${p.name}.${n}`)
-  }
-  for (const a of r.also || []) {
-    if (!picks.get(a.repo)?.has(a.skill)) throw new Error(`related.${p.name} names ${a.repo} ${a.skill}, which is not a marketplace pick`)
-    why(a.why, `related.${p.name}.${a.skill}`)
-  }
-}
+const pointedAt = validateRelated(related, products, market)
 const pairsOf = (p) => Object.entries(related[p.name].pairs).map(([n, w]) => ({ p: byName.get(n), why: w }))
 const alsoOf = (p) => related[p.name].also || []
-const alsoInstall = (a) => `npx skills add ${a.repo} --skill ${a.skill}`
-// What other skills say a product is for: search terms in the visitor's words ("packing list" finds checklist-md).
-const pointedAt = new Map(products.map((p) => [p.name, []]))
-for (const p of products) for (const { p: q, why: w } of pairsOf(p)) pointedAt.get(q.name).push(w)
-// Every product is someone's pair, so each one is reachable from another skill page and its SKILL.md.
-for (const [n, ws] of pointedAt) if (!ws.length) throw new Error(`No product pairs with ${n}`)
-
-// One Claude Code plugin marketplace for all products; its manifest is in the repo root and on the site.
-const MARKET_NAME = 'artifacts'
-const MARKET_REPO = 'isatimur/artifacts-timurisa'
-const marketAdd = `/plugin marketplace add ${MARKET_REPO}`
-const pluginInstall = (name) => `/plugin install ${name}@${MARKET_NAME}`
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -235,7 +207,7 @@ ${more.map(card).join('\n')}
 </main>
 ${footer}
 <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
-<script src="/app.js" defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `
@@ -328,13 +300,16 @@ ${pluginInstall(demo)}</code></pre>
 </main>
 ${footer}
 <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
-<script src="/app.js" defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `
 
 // Our products that point to a collection, in catalogue order.
-const pairedFrom = (repo) => categories.flatMap((c) => c.items).filter((n) => alsoOf(byName.get(n)).some((a) => a.repo === repo))
+function pairedLine(repo) {
+  const names = categories.flatMap((c) => c.items).filter((n) => alsoOf(byName.get(n)).some((a) => a.repo === repo))
+  return names.length ? `<p class="paired-from">Pairs with ${names.map((n) => `<a href="${page(byName.get(n))}">${esc(n)}</a>`).join(', ')}</p>` : ''
+}
 
 // Marketplace: the site as one Claude Code plugin marketplace, then skill collections by other authors.
 const marketPage = head(
@@ -365,7 +340,7 @@ ${market.map((m) => `    <li class="market-item">
         <p class="by">by ${esc(m.author)}</p>
         <p>${esc(m.about)}</p>
         <ul class="topics" aria-label="Skills we use from ${esc(m.repo)}">${m.picks.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
-        ${pairedFrom(m.repo).length ? `<p class="paired-from">Pairs with ${pairedFrom(m.repo).map((n) => `<a href="${page(byName.get(n))}">${esc(n)}</a>`).join(', ')}</p>` : ''}
+        ${pairedLine(m.repo)}
       </div>
       ${copyBtn(`npx skills add ${m.repo}`, m.repo, ['npx skills add', m.repo])}
     </li>`).join('\n')}
@@ -373,7 +348,7 @@ ${market.map((m) => `    <li class="market-item">
 </main>
 ${footer}
 <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
-<script src="/app.js" defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `
