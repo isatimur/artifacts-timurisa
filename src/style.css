@@ -216,6 +216,31 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
   .market-item{grid-template-columns:minmax(0,1fr) auto;gap:2.5rem}
 }
 .more .group-head p a{font-weight:600}
+/* Pairs well with: ruled rows, a small plate on the left, the reason and the install command on the right. */
+.pairs{padding:clamp(2.5rem,6vw,4rem) 0 0}
+.pair-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.pairs .group-head+.pair-list{border-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;padding:1.1rem 0;border-bottom:1px solid #9aa0a8;min-width:0}
+.pair-img{display:block;aspect-ratio:2/1;border:1px solid var(--ink);background:var(--paper-2);overflow:hidden;max-width:16rem}
+.pair-img img{width:100%;height:100%;object-fit:cover}
+.pair h3{font-size:clamp(1.4rem,3.5vw,1.8rem);overflow-wrap:anywhere}
+.pair h3 a{color:var(--ink);text-decoration:none}
+.pair h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.pair p{margin:.25rem 0 .7rem;max-width:40rem;color:var(--ink-2)}
+.pair .by{margin:.1rem 0 0;font-size:.9rem}
+/* The command sizes to its text: parts stack on phones, one line from 900px. */
+.pair .copy{width:fit-content;min-width:min(100%,22rem);max-width:100%}
+.pair .copy code{min-width:0}
+@media (min-width:900px){
+  .pair .copy code span{display:inline}
+}
+.pairs-sub{font-size:clamp(1.4rem,3.5vw,1.8rem);margin:2rem 0 .6rem}
+.paired-from{font-size:.95rem}
+.paired-from a{font-weight:600}
+@media (min-width:600px){
+  .pair{grid-template-columns:10rem minmax(0,1fr);gap:1.5rem;align-items:start}
+  .pair-out{grid-template-columns:minmax(0,1fr)}
+}
 @media (min-width:1040px){
   .skill-head{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem}
 }

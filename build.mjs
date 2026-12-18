@@ -3,10 +3,11 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+// One Claude Code plugin marketplace for all products; its manifest is in the repo root and on the site.
+import { SITE, MARKET_NAME, MARKET_REPO, marketAdd, pluginInstall, alsoInstall, validateRelated } from './lib/related.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 const dist = join(root, 'dist')
-const SITE = 'https://artifacts.timurisa.com'
 const GH = 'https://github.com/isatimur'
 
 const products = JSON.parse(readFileSync(join(root, 'data/products.json'), 'utf8'))
@@ -36,11 +37,13 @@ for (const m of market) {
   if (m.picks.some((n) => typeof n !== 'string' || !n) || new Set(m.picks).size !== m.picks.length) throw new Error(`Marketplace ${m.repo} has a bad or repeated pick`)
 }
 
-// One Claude Code plugin marketplace for all products; its manifest is in the repo root and on the site.
-const MARKET_NAME = 'artifacts'
-const MARKET_REPO = 'isatimur/artifacts-timurisa'
-const marketAdd = `/plugin marketplace add ${MARKET_REPO}`
-const pluginInstall = (name) => `/plugin install ${name}@${MARKET_NAME}`
+// Cross-references: each product names 3 of ours that pair with it, and optionally skills from the collections above.
+// Each "why" completes "Use it when ...". tools/related-skill-md.mjs writes the same data into every SKILL.md.
+// pointedAt holds what other skills say a product is for: search terms in the visitor's words ("packing list" finds checklist-md).
+const related = JSON.parse(readFileSync(join(root, 'data/related.json'), 'utf8'))
+const pointedAt = validateRelated(related, products, market)
+const pairsOf = (p) => Object.entries(related[p.name].pairs).map(([n, w]) => ({ p: byName.get(n), why: w }))
+const alsoOf = (p) => related[p.name].also || []
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -122,7 +125,8 @@ const newTag = (p) => (isNew(p) ? '<span class="new">New</span>' : '')
 const copyBtn = (cmd, name, lines) => `<button class="copy" type="button" data-cmd="${esc(cmd)}" data-name="${esc(name)}" aria-label="Copy install command for ${esc(name)}"><code>${lines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</code><span class="copy-state" aria-hidden="true">Copy</span></button>`
 
 function card(p) {
-  const hay = [p.name, p.description, ...(p.topics || [])].join(' ').toLowerCase()
+  const c = seen.get(p.name)
+  const hay = [p.name, p.description, ...(p.topics || []), c.name, ...pointedAt.get(p.name)].join(' ').toLowerCase()
   return `<li class="plate" data-search="${esc(hay)}">
   <a class="plate-img" href="${page(p)}" tabindex="-1" aria-hidden="true">${thumb(p.name, CARD_SIZES, 'loading="lazy" ')}</a>
   <div class="plate-body">
@@ -141,7 +145,19 @@ function skillPage(p) {
   // The rest of the description after the tagline, minus the boilerplate the install section already says.
   const rest = p.description.replace(/^Agent skill[^:]*:\s*/i, '').split(/(?<=[.!?])\s+/).slice(1)
     .filter((s) => !/agent skill|zero-dependency/i.test(s)).join(' ')
-  const more = c.items.filter((n) => n !== p.name).slice(0, 4).map((n) => byName.get(n))
+  const pairs = pairsOf(p)
+  const also = alsoOf(p)
+  const paired = new Set(pairs.map((x) => x.p.name))
+  const more = c.items.filter((n) => n !== p.name && !paired.has(n)).slice(0, 4).map((n) => byName.get(n))
+  const pairItem = ({ p: q, why: w }) => `<li class="pair">
+        <a class="pair-img" href="${page(q)}" tabindex="-1" aria-hidden="true">${thumb(q.name, '(min-width: 720px) 160px, 30vw', 'loading="lazy" ')}</a>
+        <div><h3><a href="${page(q)}">${esc(q.name)}</a></h3><p>Use it when ${esc(w)}.</p>
+        ${copyBtn(pluginInstall(q.name), q.name, ['/plugin install', `${q.name}@${MARKET_NAME}`])}</div>
+      </li>`
+  const alsoItem = (a) => `<li class="pair pair-out">
+        <div><h3><a href="https://github.com/${esc(a.repo)}">${esc(a.skill)}${arrow}</a></h3><p class="by">from ${esc(a.repo)}</p><p>Use it when ${esc(a.why)}.</p>
+        ${copyBtn(alsoInstall(a), a.skill, ['npx skills add', a.repo, `--skill ${a.skill}`])}</div>
+      </li>`
   const topics = (p.topics || []).filter((t) => !/^(agent-skills|claude-code|claude-skill|mcp)$/.test(t))
   const box = (h, text, cmd, lines) => `<article class="box"><h3>${h}</h3><p>${text}</p>${copyBtn(cmd, p.name, lines)}</article>`
   return head(
@@ -172,6 +188,16 @@ ${subHeader}
       ${box('Node CLI', 'Run it straight from GitHub. It has no dependencies.', `npx github:isatimur/${p.name} help`, [`npx github:isatimur/${p.name}`, 'help'])}
     </div>
   </section>
+  <section class="pairs" aria-labelledby="pairs-h">
+    <header class="group-head"><h2 id="pairs-h">Pairs well with</h2><p>When the job grows past ${esc(p.name)}, these pick it up. Your agent knows them too: each SKILL.md lists them.</p></header>
+    <ul class="pair-list">
+      ${pairs.map(pairItem).join('\n      ')}
+    </ul>
+${also.length ? `    <h3 class="pairs-sub">From other collections</h3>
+    <ul class="pair-list">
+      ${also.map(alsoItem).join('\n      ')}
+    </ul>
+` : ''}  </section>
   <section class="more" aria-labelledby="more-h">
     <header class="group-head"><h2 id="more-h">More in ${esc(c.name)}</h2><p><a href="/#c=${c.slug}">All ${c.items.length}</a></p></header>
     <ul class="grid">
@@ -181,7 +207,7 @@ ${more.map(card).join('\n')}
 </main>
 ${footer}
 <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
-<script src="/app.js" defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `
@@ -274,10 +300,16 @@ ${pluginInstall(demo)}</code></pre>
 </main>
 ${footer}
 <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
-<script src="/app.js" defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `
+
+// Our products that point to a collection, in catalogue order.
+function pairedLine(repo) {
+  const names = categories.flatMap((c) => c.items).filter((n) => alsoOf(byName.get(n)).some((a) => a.repo === repo))
+  return names.length ? `<p class="paired-from">Pairs with ${names.map((n) => `<a href="${page(byName.get(n))}">${esc(n)}</a>`).join(', ')}</p>` : ''
+}
 
 // Marketplace: the site as one Claude Code plugin marketplace, then skill collections by other authors.
 const marketPage = head(
@@ -308,6 +340,7 @@ ${market.map((m) => `    <li class="market-item">
         <p class="by">by ${esc(m.author)}</p>
         <p>${esc(m.about)}</p>
         <ul class="topics" aria-label="Skills we use from ${esc(m.repo)}">${m.picks.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+        ${pairedLine(m.repo)}
       </div>
       ${copyBtn(`npx skills add ${m.repo}`, m.repo, ['npx skills add', m.repo])}
     </li>`).join('\n')}
@@ -315,7 +348,7 @@ ${market.map((m) => `    <li class="market-item">
 </main>
 ${footer}
 <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
-<script src="/app.js" defer></script>
+<script type="module" src="/app.js"></script>
 </body>
 </html>
 `
@@ -380,6 +413,8 @@ const entries = categories.flatMap((c) => c.items.map((n) => {
       claudePlugin: [marketAdd, pluginInstall(p.name)],
       cli: `npx github:isatimur/${p.name} help`,
     },
+    related: pairsOf(p).map(({ p: q, why: w }) => ({ name: q.name, when: w, page: `${SITE}${page(q)}` })),
+    alsoFrom: alsoOf(p).map((a) => ({ repo: a.repo, skill: a.skill, when: a.why, install: alsoInstall(a) })),
   }
 }))
 writeFileSync(join(dist, 'skills.json'), JSON.stringify({ name: 'Artifacts', site: SITE, count: total, skills: entries }, null, 2) + '\n')
@@ -393,9 +428,9 @@ Pick the skill whose summary matches the user's document, then install it:
 - Claude Code: \`${marketAdd}\` once, then \`${pluginInstall('<name>')}\`
 - No install: \`npx github:isatimur/<name> help\`
 
-The same list as JSON: ${SITE}/skills.json
+The same list as JSON: ${SITE}/skills.json. Each entry there also says when to reach for each paired skill.
 
-${categories.map((c) => `## ${c.name}\n\n${c.items.map((n) => `- [${n}](https://isatimur.github.io/${n}/): ${tagline(byName.get(n))}`).join('\n')}`).join('\n\n')}
+${categories.map((c) => `## ${c.name}\n\n${c.items.map((n) => `- [${n}](https://isatimur.github.io/${n}/): ${tagline(byName.get(n))} Pairs with ${pairsOf(byName.get(n)).map((x) => x.p.name).join(', ')}.`).join('\n')}`).join('\n\n')}
 
 ## Collections by other authors
 
