@@ -28,6 +28,10 @@
     history.replaceState(null, '', h ? '#' + h : location.pathname + location.search)
   }
 
+  // A term matches as typed or as its singular, so "menus", "boxes" and "parties" find menu, box and party.
+  const forms = (t) => [t, t.replace(/ies$/, 'y'), t.replace(/(ch|sh|x|ss)es$/, '$1'), t.replace(/s$/, '')]
+  const has = (hay, t) => forms(t).some((f, i) => (i === 0 || f.length > 2) && hay.includes(f))
+
   function apply() {
     const terms = state.q.toLowerCase().split(/\s+/).filter(Boolean)
     let shown = 0
@@ -35,7 +39,7 @@
       const inCat = state.cat === 'all' || g.dataset.cat === state.cat
       let any = 0
       for (const li of g.querySelectorAll('.plate')) {
-        const ok = inCat && terms.every((t) => li.dataset.search.includes(t))
+        const ok = inCat && terms.every((t) => has(li.dataset.search, t))
         li.hidden = !ok
         if (ok) any++
       }
