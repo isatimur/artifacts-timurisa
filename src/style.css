@@ -180,6 +180,11 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
 .skill-install .copy code{font-size:.85rem;min-width:0}
 /* Full commands here: wrap at spaces, and inside a name only when it cannot fit, rather than hide its end. */
 .skill-install .copy code span{white-space:normal;overflow-wrap:break-word}
+/* Wide screens: the two-line plugin box gets a full row, the others share the next, so no command breaks inside a name. */
+@media (min-width:900px){
+  .skill-install:not(.market-add) .install-grid{grid-template-columns:1fr 1fr}
+  .skill-install:not(.market-add) .install-grid>.box:first-child{grid-column:1/-1}
+}
 .skill-install .copy-state{background:transparent;color:var(--paper);border-color:#6b707a}
 .skill-install .copy:hover{border-color:var(--spot-on-ink)}
 .skill-install .copy:hover .copy-state{background:var(--paper);color:var(--ink)}
@@ -188,9 +193,20 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
 .market .sub code{font:400 .85em var(--mono);white-space:nowrap}
 .market-list{list-style:none;margin:clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem);padding:0;border-top:2px solid var(--ink)}
 .market-item{display:grid;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #9aa0a8;min-width:0}
-.market-item h2{font-size:clamp(1.6rem,4vw,2.1rem);overflow-wrap:anywhere}
-.market-item h2 a{color:var(--ink);text-decoration:none}
-.market-item h2 a:hover{text-decoration:underline}
+.market .lede{max-width:40rem}
+.market-add{margin:clamp(2rem,5vw,3rem) 0}
+.market-add .box p code{font:400 .85em var(--mono);color:var(--paper)}
+/* One row per box, so each command keeps its full width and never breaks inside a name. */
+.market-add .install-grid{grid-template-columns:1fr}
+@media (min-width:900px){
+  .market-add .box{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:2rem;align-items:center}
+  .market-add .box p{margin-bottom:0}
+  .market-add .box .copy{grid-column:2;grid-row:1/span 2}
+}
+.market-h{font-size:clamp(2rem,5vw,3rem);margin-top:clamp(1rem,3vw,2rem)}
+.market-item h3{font-size:clamp(1.6rem,4vw,2.1rem);overflow-wrap:anywhere}
+.market-item h3 a{color:var(--ink);text-decoration:none}
+.market-item h3 a:hover{text-decoration:underline}
 .market-item p{margin:.4rem 0 0;max-width:40rem}
 .market-item .by{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-2)}
 .market-item .topics{margin-top:1rem}

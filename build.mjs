@@ -36,6 +36,12 @@ for (const m of market) {
   if (m.picks.some((n) => typeof n !== 'string' || !n) || new Set(m.picks).size !== m.picks.length) throw new Error(`Marketplace ${m.repo} has a bad or repeated pick`)
 }
 
+// One Claude Code plugin marketplace for all products; its manifest is in the repo root and on the site.
+const MARKET_NAME = 'artifacts'
+const MARKET_REPO = 'isatimur/artifacts-timurisa'
+const marketAdd = `/plugin marketplace add ${MARKET_REPO}`
+const pluginInstall = (name) => `/plugin install ${name}@${MARKET_NAME}`
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // One plain line per product, taken from the first sentence of the description.
@@ -161,7 +167,7 @@ ${subHeader}
   <section class="install skill-install" aria-labelledby="install-h">
     <h2 id="install-h">Install ${esc(p.name)}</h2>
     <div class="install-grid">
-      ${box('Claude Code plugin', 'Add the repository as a marketplace, then install the plugin.', `/plugin marketplace add isatimur/${p.name}\n/plugin install ${p.name}@${p.name}`, [`/plugin marketplace add isatimur/${p.name}`, `/plugin install ${p.name}@${p.name}`])}
+      ${box('Claude Code plugin', 'Add the Artifacts marketplace once. Then install the skill from it.', `${marketAdd}\n${pluginInstall(p.name)}`, [marketAdd, pluginInstall(p.name)])}
       ${box('skills.sh', 'Add the skill to any agent that reads skills.', `npx skills add isatimur/${p.name}`, ['npx skills add', `isatimur/${p.name}`])}
       ${box('Node CLI', 'Run it straight from GitHub. It has no dependencies.', `npx github:isatimur/${p.name} help`, [`npx github:isatimur/${p.name}`, 'help'])}
     </div>
@@ -243,9 +249,9 @@ ${sections}
   <div class="install-grid">
     <article class="box">
       <h3>Claude Code plugin</h3>
-      <p>Add the repository as a marketplace, then install the plugin.</p>
-      <pre><code>/plugin marketplace add isatimur/${demo}
-/plugin install ${demo}@${demo}</code></pre>
+      <p>Add the Artifacts marketplace once. Then install any skill from it.</p>
+      <pre><code>${marketAdd}
+${pluginInstall(demo)}</code></pre>
     </article>
     <article class="box">
       <h3>skills.sh</h3>
@@ -273,10 +279,10 @@ ${footer}
 </html>
 `
 
-// Marketplace: skill collections by other authors, each with its install command and our picks.
+// Marketplace: the site as one Claude Code plugin marketplace, then skill collections by other authors.
 const marketPage = head(
-  'Marketplace: skills by other authors | Artifacts',
-  `${market.length} skill collections by other authors that we use alongside ours, each with one install command.`,
+  'Marketplace: all Artifacts skills in Claude Code | Artifacts',
+  `Add Artifacts to Claude Code as one plugin marketplace and install any of the ${total} skills. Plus ${market.length} skill collections by other authors.`,
   '/marketplace'
 ) + `<body>
 <a class="skip" href="#main">Skip to the marketplace</a>
@@ -284,12 +290,21 @@ ${subHeader.replace('href="/marketplace"', 'href="/marketplace" aria-current="pa
 <main id="main" class="skill market">
   <p class="crumb"><a href="/">All skills</a> / Marketplace</p>
   <h1>Marketplace</h1>
-  <p class="lede">Skill collections by other authors that we use alongside ours.</p>
-  <p class="sub">Each collection installs with one command. To add one skill from it, add <code>--skill &lt;name&gt;</code> to the command.</p>
+  <p class="lede">Artifacts is one Claude Code plugin marketplace. Add it once, then install any of the ${total} skills.</p>
+  <section class="install skill-install market-add" aria-labelledby="add-h">
+    <h2 id="add-h">Add the marketplace</h2>
+    <div class="install-grid">
+      <article class="box"><h3>From GitHub</h3><p>Run in Claude Code. Then browse it with <code>/plugin</code>.</p>${copyBtn(marketAdd, MARKET_NAME, [marketAdd])}</article>
+      <article class="box"><h3>Install a skill</h3><p>Swap in any skill name from the catalogue.</p>${copyBtn(pluginInstall('menu-md'), 'menu-md', [pluginInstall('menu-md')])}</article>
+      <article class="box"><h3>From the site</h3><p>This site serves the same manifest.</p>${copyBtn(`/plugin marketplace add ${SITE}/marketplace.json`, MARKET_NAME, [`/plugin marketplace add ${SITE}/marketplace.json`])}</article>
+    </div>
+  </section>
+  <h2 class="market-h">Collections by other authors</h2>
+  <p class="sub">Skill collections we use alongside ours. Each installs with one command. To add one skill from it, add <code>--skill &lt;name&gt;</code> to the command.</p>
   <ul class="market-list">
 ${market.map((m) => `    <li class="market-item">
       <div>
-        <h2><a href="https://github.com/${esc(m.repo)}">${esc(m.repo)}${arrow}</a></h2>
+        <h3><a href="https://github.com/${esc(m.repo)}">${esc(m.repo)}${arrow}</a></h3>
         <p class="by">by ${esc(m.author)}</p>
         <p>${esc(m.about)}</p>
         <ul class="topics" aria-label="Skills we use from ${esc(m.repo)}">${m.picks.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
@@ -325,6 +340,32 @@ cpSync(join(root, 'src/app.js'), join(dist, 'app.js'))
 writeFileSync(join(dist, 'index.html'), index)
 writeFileSync(join(dist, '404.html'), notFound)
 writeFileSync(join(dist, 'marketplace.html'), marketPage)
+
+// The Claude Code plugin marketplace manifest: every product, sourced from its own GitHub repository.
+const pluginMarket = {
+  $schema: 'https://json.schemastore.org/claude-code-marketplace-manifest.json',
+  name: MARKET_NAME,
+  owner: { name: 'Timur Isachenko', url: GH },
+  description: `${total} open-source agent skills that turn Markdown or YAML into printable documents. Catalogue: ${SITE}`,
+  plugins: categories.flatMap((c) => c.items.map((n) => {
+    const p = byName.get(n)
+    return {
+      name: p.name, description: tagline(p), source: { source: 'github', repo: `isatimur/${p.name}` },
+      homepage: `https://isatimur.github.io/${p.name}/`, category: c.slug, keywords: p.topics || [],
+    }
+  })),
+}
+for (const pl of pluginMarket.plugins) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(pl.name) || !pl.description.trim()) throw new Error(`Bad plugin entry: ${pl.name}`)
+const pluginMarketJson = JSON.stringify(pluginMarket, null, 2) + '\n'
+writeFileSync(join(dist, 'marketplace.json'), pluginMarketJson)
+// GitHub serves the committed root copy. Locally the build refreshes it; on Vercel a stale copy fails the deploy.
+const rootManifest = join(root, '.claude-plugin/marketplace.json')
+if (process.env.VERCEL) {
+  if (!existsSync(rootManifest) || readFileSync(rootManifest, 'utf8') !== pluginMarketJson) throw new Error('.claude-plugin/marketplace.json is stale: run node build.mjs and commit it')
+} else {
+  mkdirSync(join(root, '.claude-plugin'), { recursive: true })
+  writeFileSync(rootManifest, pluginMarketJson)
+}
 mkdirSync(join(dist, 'skill'), { recursive: true })
 for (const p of products) writeFileSync(join(dist, 'skill', `${p.name}.html`), skillPage(p))
 
@@ -336,7 +377,7 @@ const entries = categories.flatMap((c) => c.items.map((n) => {
     site: `https://isatimur.github.io/${p.name}/`, repo: `${GH}/${p.name}`, page: `${SITE}${page(p)}`,
     install: {
       skills: `npx skills add isatimur/${p.name}`,
-      claudePlugin: [`/plugin marketplace add isatimur/${p.name}`, `/plugin install ${p.name}@${p.name}`],
+      claudePlugin: [marketAdd, pluginInstall(p.name)],
       cli: `npx github:isatimur/${p.name} help`,
     },
   }
@@ -349,14 +390,14 @@ const llms = `# Artifacts
 
 Pick the skill whose summary matches the user's document, then install it:
 - Any agent that reads skills: \`npx skills add isatimur/<name>\`
-- Claude Code: \`/plugin marketplace add isatimur/<name>\`, then \`/plugin install <name>@<name>\`
+- Claude Code: \`${marketAdd}\` once, then \`${pluginInstall('<name>')}\`
 - No install: \`npx github:isatimur/<name> help\`
 
 The same list as JSON: ${SITE}/skills.json
 
 ${categories.map((c) => `## ${c.name}\n\n${c.items.map((n) => `- [${n}](https://isatimur.github.io/${n}/): ${tagline(byName.get(n))}`).join('\n')}`).join('\n\n')}
 
-## Marketplace: skills by other authors
+## Collections by other authors
 
 ${market.map((m) => `- [${m.repo}](https://github.com/${m.repo}) by ${m.author}: ${m.about} Install: \`npx skills add ${m.repo}\``).join('\n')}
 `
