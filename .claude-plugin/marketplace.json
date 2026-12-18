@@ -1,0 +1,1935 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "artifacts",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "100 open-source agent skills that turn Markdown or YAML into printable documents. Catalogue: https://artifacts.timurisa.com",
+  "plugins": [
+    {
+      "name": "menu-md",
+      "description": "Turn rough notes into a print-ready restaurant menu and a phone menu with QR code.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/menu-md"
+      },
+      "homepage": "https://isatimur.github.io/menu-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "allergens",
+        "claude-code",
+        "claude-skill",
+        "menu",
+        "print",
+        "qr-code",
+        "restaurant"
+      ]
+    },
+    {
+      "name": "recipe-md",
+      "description": "Turn a recipe in your head into a card you can print, share or bind into a family cookbook.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/recipe-md"
+      },
+      "homepage": "https://isatimur.github.io/recipe-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cookbook",
+        "cooking",
+        "print",
+        "recipe",
+        "recipe-card"
+      ]
+    },
+    {
+      "name": "poster-md",
+      "description": "Describe your event, get a poster for the wall (A3, A2, Tabloid) and matching social posts.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/poster-md"
+      },
+      "homepage": "https://isatimur.github.io/poster-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "event",
+        "graphic-design",
+        "poster",
+        "print",
+        "social-media"
+      ]
+    },
+    {
+      "name": "badge-md",
+      "description": "Turn your attendee list into name badges people can read across the room.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/badge-md"
+      },
+      "homepage": "https://isatimur.github.io/badge-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "conference",
+        "csv",
+        "event",
+        "name-badge",
+        "print"
+      ]
+    },
+    {
+      "name": "ticket-md",
+      "description": "Make numbered event tickets with a unique QR code each, a check-in list and an offline door page.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/ticket-md"
+      },
+      "homepage": "https://isatimur.github.io/ticket-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "check-in",
+        "claude-code",
+        "claude-skill",
+        "event",
+        "print",
+        "qr-code",
+        "tickets"
+      ]
+    },
+    {
+      "name": "seating-md",
+      "description": "Give your agent the guest list, get a seating chart for the wall, a floor plan and a place card for every guest.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/seating-md"
+      },
+      "homepage": "https://isatimur.github.io/seating-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "event-planning",
+        "place-cards",
+        "print",
+        "seating-chart",
+        "wedding"
+      ]
+    },
+    {
+      "name": "invitation-md",
+      "description": "Tell your agent about the day, get invitations to print, a save-the-date, envelopes and a static RSVP page.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/invitation-md"
+      },
+      "homepage": "https://isatimur.github.io/invitation-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "invitation",
+        "print",
+        "rsvp",
+        "save-the-date",
+        "wedding"
+      ]
+    },
+    {
+      "name": "voucher-md",
+      "description": "Make gift vouchers with unique codes for your shop, café or studio, and keep a list of who redeemed what.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/voucher-md"
+      },
+      "homepage": "https://isatimur.github.io/voucher-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "gift-card",
+        "print",
+        "qr-code",
+        "retail",
+        "voucher"
+      ]
+    },
+    {
+      "name": "mealplan-md",
+      "description": "Plan the week's meals with your agent, get a fridge planner, a shopping list sorted by aisle and recipe cards.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/mealplan-md"
+      },
+      "homepage": "https://isatimur.github.io/mealplan-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "meal-plan",
+        "printable",
+        "recipe-cards",
+        "shopping-list"
+      ]
+    },
+    {
+      "name": "envelope-md",
+      "description": "Turn an address list into printed envelopes, one per guest.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/envelope-md"
+      },
+      "homepage": "https://isatimur.github.io/envelope-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "envelope",
+        "mail-merge",
+        "pdf",
+        "print"
+      ]
+    },
+    {
+      "name": "program-md",
+      "description": "Give your agent the running order and the people, get a printed programme for your concert, play or ceremony: folded booklet, one-page sheet and phone page.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/program-md"
+      },
+      "homepage": "https://isatimur.github.io/program-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "booklet",
+        "claude-code",
+        "claude-skill",
+        "concert",
+        "print",
+        "programme",
+        "theatre"
+      ]
+    },
+    {
+      "name": "greetingcard-md",
+      "description": "Write a greeting in Markdown and print a folded card at home.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/greetingcard-md"
+      },
+      "homepage": "https://isatimur.github.io/greetingcard-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "greeting-card",
+        "markdown",
+        "printable"
+      ]
+    },
+    {
+      "name": "postcard-md",
+      "description": "Turn a short JSON file into print-ready postcards, front and back.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/postcard-md"
+      },
+      "homepage": "https://isatimur.github.io/postcard-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "pdf",
+        "postcard",
+        "print",
+        "stationery"
+      ]
+    },
+    {
+      "name": "setlist-md",
+      "description": "Turn a short JSON file into stage-ready setlists you can read from across the stage.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/setlist-md"
+      },
+      "homepage": "https://isatimur.github.io/setlist-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "live",
+        "music",
+        "print",
+        "setlist"
+      ]
+    },
+    {
+      "name": "passport-md",
+      "description": "Make a stamp passport for a festival, trail or classroom, ready to fold and staple.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/passport-md"
+      },
+      "homepage": "https://isatimur.github.io/passport-md/",
+      "category": "food-events",
+      "keywords": [
+        "activity",
+        "agent-skills",
+        "booklet",
+        "claude-code",
+        "claude-skill",
+        "printable"
+      ]
+    },
+    {
+      "name": "nutrition-md",
+      "description": "Give your agent a recipe and its ingredients, get a nutrition facts label.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/nutrition-md"
+      },
+      "homepage": "https://isatimur.github.io/nutrition-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "nutrition-facts",
+        "recipe"
+      ]
+    },
+    {
+      "name": "tasting-md",
+      "description": "Give your agent the line-up, get tasting sheets and score cards to print.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/tasting-md"
+      },
+      "homepage": "https://isatimur.github.io/tasting-md/",
+      "category": "food-events",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "scorecard",
+        "tasting",
+        "wine-tasting"
+      ]
+    },
+    {
+      "name": "invoice-md",
+      "description": "Turn rough notes into a clean invoice or quote you can print to PDF.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/invoice-md"
+      },
+      "homepage": "https://isatimur.github.io/invoice-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "freelancer",
+        "invoice",
+        "invoice-generator",
+        "mcp",
+        "pdf"
+      ]
+    },
+    {
+      "name": "resume-md",
+      "description": "Tell your agent about your work, get a CV that reads well to people and to hiring software.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/resume-md"
+      },
+      "homepage": "https://isatimur.github.io/resume-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "ats",
+        "claude-code",
+        "claude-skill",
+        "cv",
+        "json-resume",
+        "print",
+        "resume"
+      ]
+    },
+    {
+      "name": "bizcard-md",
+      "description": "Describe yourself in a sentence, get print-ready business cards with bleed, crop marks, duplex sheets and a vCard QR.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/bizcard-md"
+      },
+      "homepage": "https://isatimur.github.io/bizcard-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "branding",
+        "business-card",
+        "claude-code",
+        "claude-skill",
+        "print",
+        "qr-code",
+        "vcard"
+      ]
+    },
+    {
+      "name": "letter-md",
+      "description": "Say what you need to write, get a properly laid-out letter on your own letterhead.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/letter-md"
+      },
+      "homepage": "https://isatimur.github.io/letter-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "din-5008",
+        "letter",
+        "letterhead",
+        "mail-merge",
+        "print"
+      ]
+    },
+    {
+      "name": "catalog-md",
+      "description": "Turn a product spreadsheet into a catalog or wholesale line sheet you can print or send as a PDF.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/catalog-md"
+      },
+      "homepage": "https://isatimur.github.io/catalog-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "catalog",
+        "claude-code",
+        "claude-skill",
+        "csv",
+        "line-sheet",
+        "lookbook",
+        "wholesale"
+      ]
+    },
+    {
+      "name": "onepager-md",
+      "description": "Describe your product or company, get a one-page sales sheet you can print, send or hand out.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/onepager-md"
+      },
+      "homepage": "https://isatimur.github.io/onepager-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "one-pager",
+        "print",
+        "sales-sheet"
+      ]
+    },
+    {
+      "name": "proposal-md",
+      "description": "Describe the job, get a client proposal with scope, timeline and pricing that is ready to send.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/proposal-md"
+      },
+      "homepage": "https://isatimur.github.io/proposal-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "html",
+        "pdf",
+        "pricing",
+        "proposal",
+        "quote"
+      ]
+    },
+    {
+      "name": "ratecard-md",
+      "description": "Turn a short JSON file into a rate card that makes your prices look considered.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/ratecard-md"
+      },
+      "homepage": "https://isatimur.github.io/ratecard-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "freelance",
+        "pdf",
+        "pricing",
+        "rate-card"
+      ]
+    },
+    {
+      "name": "receipt-md",
+      "description": "Turn a short JSON file into beautiful receipts, from thermal slips to A4 records.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/receipt-md"
+      },
+      "homepage": "https://isatimur.github.io/receipt-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "pdf",
+        "point-of-sale",
+        "print",
+        "receipt"
+      ]
+    },
+    {
+      "name": "datasheet-md",
+      "description": "Turn a short JSON file into a product datasheet engineers actually read.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/datasheet-md"
+      },
+      "homepage": "https://isatimur.github.io/datasheet-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "datasheet",
+        "engineering",
+        "pdf",
+        "spec-sheet"
+      ]
+    },
+    {
+      "name": "pressrelease-md",
+      "description": "Turn a short JSON file into a press release that reads and prints like a pro: print-ready PDF, plain-text email and Markdown, in five themes.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/pressrelease-md"
+      },
+      "homepage": "https://isatimur.github.io/pressrelease-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "communications",
+        "pdf",
+        "pr",
+        "press-release"
+      ]
+    },
+    {
+      "name": "agenda-md",
+      "description": "Turn a short JSON file into a meeting agenda people follow, and minutes after.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/agenda-md"
+      },
+      "homepage": "https://isatimur.github.io/agenda-md/",
+      "category": "business",
+      "keywords": [
+        "agenda",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "meetings",
+        "minutes",
+        "pdf"
+      ]
+    },
+    {
+      "name": "minutes-md",
+      "description": "Turn rough meeting notes into clean, signed-off minutes: numbered items, motions and votes, a decisions register, an action table and a signature block.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/minutes-md"
+      },
+      "homepage": "https://isatimur.github.io/minutes-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "documents",
+        "markdown",
+        "meeting-minutes"
+      ]
+    },
+    {
+      "name": "portfolio-md",
+      "description": "Give your agent your projects and pictures, get a portfolio PDF and a one-page site to send to clients.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/portfolio-md"
+      },
+      "homepage": "https://isatimur.github.io/portfolio-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "design-portfolio",
+        "one-page-site",
+        "pdf",
+        "portfolio"
+      ]
+    },
+    {
+      "name": "label-md",
+      "description": "Make product labels for jars, candles and soap, laid out on standard Avery sticker sheets.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/label-md"
+      },
+      "homepage": "https://isatimur.github.io/label-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "avery",
+        "claude-code",
+        "claude-skill",
+        "labels",
+        "print",
+        "small-business",
+        "stickers"
+      ]
+    },
+    {
+      "name": "orgchart-md",
+      "description": "Turn a team list into a clear org chart you can print or share.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/orgchart-md"
+      },
+      "homepage": "https://isatimur.github.io/orgchart-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "hr",
+        "org-chart",
+        "printable",
+        "team"
+      ]
+    },
+    {
+      "name": "shelftalker-md",
+      "description": "Turn a product list into shelf talkers and price tags for a small shop.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/shelftalker-md"
+      },
+      "homepage": "https://isatimur.github.io/shelftalker-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "price-tags",
+        "printable",
+        "retail"
+      ]
+    },
+    {
+      "name": "ballot-md",
+      "description": "Print clear ballot papers and a tally sheet for a club, school or AGM vote.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/ballot-md"
+      },
+      "homepage": "https://isatimur.github.io/ballot-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "ballot",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "voting"
+      ]
+    },
+    {
+      "name": "timesheet-md",
+      "description": "Give your agent your hours, get a clean timesheet to print or send.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/timesheet-md"
+      },
+      "homepage": "https://isatimur.github.io/timesheet-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "hours",
+        "overtime",
+        "printable",
+        "timesheet"
+      ]
+    },
+    {
+      "name": "listing-md",
+      "description": "Give your agent a property's details, get a listing flyer, feature sheet, window card and tear-off contact strips.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/listing-md"
+      },
+      "homepage": "https://isatimur.github.io/listing-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "flyer",
+        "html",
+        "print",
+        "property-listing",
+        "real-estate"
+      ]
+    },
+    {
+      "name": "shipping-md",
+      "description": "Give your agent the orders, get packing slips and shipping labels to print.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/shipping-md"
+      },
+      "homepage": "https://isatimur.github.io/shipping-md/",
+      "category": "business",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "code128",
+        "packing-slip",
+        "shipping-labels"
+      ]
+    },
+    {
+      "name": "certificate-md",
+      "description": "Turn a list of names into a print-ready certificate for every person.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/certificate-md"
+      },
+      "homepage": "https://isatimur.github.io/certificate-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "certificate",
+        "certificate-generator",
+        "claude-code",
+        "claude-skill",
+        "csv",
+        "education",
+        "print"
+      ]
+    },
+    {
+      "name": "flashcard-md",
+      "description": "Turn your notes into double-sided study cards you print, cut and learn from.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/flashcard-md"
+      },
+      "homepage": "https://isatimur.github.io/flashcard-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "anki",
+        "claude-code",
+        "claude-skill",
+        "education",
+        "flashcards",
+        "print",
+        "study"
+      ]
+    },
+    {
+      "name": "worksheet-md",
+      "description": "Ask for a worksheet for your class, get a printable page and its answer key.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/worksheet-md"
+      },
+      "homepage": "https://isatimur.github.io/worksheet-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "crossword",
+        "education",
+        "print",
+        "teachers",
+        "worksheet"
+      ]
+    },
+    {
+      "name": "rubric-md",
+      "description": "Write grading criteria in Markdown and print a clear rubric, with student score sheets.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/rubric-md"
+      },
+      "homepage": "https://isatimur.github.io/rubric-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "education",
+        "grading",
+        "rubric"
+      ]
+    },
+    {
+      "name": "syllabus-md",
+      "description": "Write a course outline in Markdown and get a syllabus students actually read.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/syllabus-md"
+      },
+      "homepage": "https://isatimur.github.io/syllabus-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "education",
+        "markdown",
+        "syllabus"
+      ]
+    },
+    {
+      "name": "cheatsheet-md",
+      "description": "Turns a short JSON file into a dense one-page cheat sheet: balanced columns, key caps, five themes, A4, Letter or pocket.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/cheatsheet-md"
+      },
+      "homepage": "https://isatimur.github.io/cheatsheet-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "cheatsheet",
+        "claude-code",
+        "claude-skill",
+        "pdf",
+        "print",
+        "reference"
+      ]
+    },
+    {
+      "name": "chorechart-md",
+      "description": "Turn a short JSON file into chore and reward charts kids actually use.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/chorechart-md"
+      },
+      "homepage": "https://isatimur.github.io/chorechart-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "chore-chart",
+        "claude-code",
+        "claude-skill",
+        "family",
+        "kids",
+        "print"
+      ]
+    },
+    {
+      "name": "handwriting-md",
+      "description": "Give your agent letters, words or a sentence, get practice sheets to trace and write.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/handwriting-md"
+      },
+      "homepage": "https://isatimur.github.io/handwriting-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "handwriting",
+        "printables",
+        "worksheets"
+      ]
+    },
+    {
+      "name": "sciposter-md",
+      "description": "Give your agent your paper, get a print-ready conference poster.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/sciposter-md"
+      },
+      "homepage": "https://isatimur.github.io/sciposter-md/",
+      "category": "education",
+      "keywords": [
+        "academic",
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "markdown",
+        "poster"
+      ]
+    },
+    {
+      "name": "yearbook-md",
+      "description": "Give your agent the class list and memories, get a printable yearbook.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/yearbook-md"
+      },
+      "homepage": "https://isatimur.github.io/yearbook-md/",
+      "category": "education",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "html",
+        "print",
+        "school",
+        "yearbook"
+      ]
+    },
+    {
+      "name": "zine-md",
+      "description": "Write eight pages of anything, print one sheet, fold it into a zine.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/zine-md"
+      },
+      "homepage": "https://isatimur.github.io/zine-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "booklet",
+        "claude-code",
+        "claude-skill",
+        "diy",
+        "imposition",
+        "print",
+        "zine"
+      ]
+    },
+    {
+      "name": "sticker-md",
+      "description": "Turn a short JSON file into sticker sheets ready to print and cut.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/sticker-md"
+      },
+      "homepage": "https://isatimur.github.io/sticker-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cricut",
+        "pdf",
+        "print",
+        "stickers"
+      ]
+    },
+    {
+      "name": "bookmark-md",
+      "description": "Turn a short JSON file into printable bookmarks people keep: tall front and back bookmarks, four per Letter or A4 sheet with crop marks, five themes.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/bookmark-md"
+      },
+      "homepage": "https://isatimur.github.io/bookmark-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "bookmark",
+        "books",
+        "claude-code",
+        "claude-skill",
+        "pdf",
+        "print"
+      ]
+    },
+    {
+      "name": "stitchchart-md",
+      "description": "Turn a pixel grid or text pattern into a printable cross-stitch or knitting chart.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/stitchchart-md"
+      },
+      "homepage": "https://isatimur.github.io/stitchchart-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cross-stitch",
+        "knitting",
+        "pattern"
+      ]
+    },
+    {
+      "name": "brochure-md",
+      "description": "Turn a short JSON file into folded brochures that print and fold right.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/brochure-md"
+      },
+      "homepage": "https://isatimur.github.io/brochure-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "brochure",
+        "claude-code",
+        "claude-skill",
+        "pdf",
+        "print",
+        "trifold"
+      ]
+    },
+    {
+      "name": "sign-md",
+      "description": "Tell your agent what the sign should say, get a clear, readable sign for the door, window or wall.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/sign-md"
+      },
+      "homepage": "https://isatimur.github.io/sign-md/",
+      "category": "print-craft",
+      "keywords": [
+        "accessibility",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "print",
+        "signage",
+        "small-business",
+        "wayfinding"
+      ]
+    },
+    {
+      "name": "familytree-md",
+      "description": "Tell your agent about your family, get a family tree chart to print, frame or share.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/familytree-md"
+      },
+      "homepage": "https://isatimur.github.io/familytree-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "family-tree",
+        "fan-chart",
+        "gedcom",
+        "genealogy",
+        "pedigree"
+      ]
+    },
+    {
+      "name": "floorplan-md",
+      "description": "Describe rooms in a short text file and get a clean, scaled floor plan.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/floorplan-md"
+      },
+      "homepage": "https://isatimur.github.io/floorplan-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "architecture",
+        "claude-code",
+        "claude-skill",
+        "floor-plan",
+        "printable",
+        "yaml"
+      ]
+    },
+    {
+      "name": "seedpacket-md",
+      "description": "Turn your saved seeds into printable, fold-and-glue seed packets with a drawn plant, sowing calendar, swap labels and an inventory.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/seedpacket-md"
+      },
+      "homepage": "https://isatimur.github.io/seedpacket-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "gardening",
+        "printable",
+        "seed-packet",
+        "seeds"
+      ]
+    },
+    {
+      "name": "starchart-md",
+      "description": "Give your agent a date and a place, get a printable map of the night sky.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/starchart-md"
+      },
+      "homepage": "https://isatimur.github.io/starchart-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "astronomy",
+        "claude-code",
+        "claude-skill",
+        "night-sky",
+        "print",
+        "star-chart",
+        "star-map"
+      ]
+    },
+    {
+      "name": "map-md",
+      "description": "Give your agent a list of places, get an illustrated map to print.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/map-md"
+      },
+      "homepage": "https://isatimur.github.io/map-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "map",
+        "printable"
+      ]
+    },
+    {
+      "name": "papercraft-md",
+      "description": "Give it the inside size of a box, get a true-scale dieline to print, cut and fold.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/papercraft-md"
+      },
+      "homepage": "https://isatimur.github.io/papercraft-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "dieline",
+        "packaging",
+        "papercraft"
+      ]
+    },
+    {
+      "name": "paper-md",
+      "description": "Agent skill and zero-dependency CLI for exact, print-ready paper: lined, graph, dot grid, isometric, hex, music staff, tab, calligraphy, Cornell, storyboard and planner.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/paper-md"
+      },
+      "homepage": "https://isatimur.github.io/paper-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "calligraphy",
+        "claude-code",
+        "claude-skill",
+        "graph-paper",
+        "printable"
+      ]
+    },
+    {
+      "name": "exhibit-md",
+      "description": "Give your agent the works in a show, get museum wall labels, a gallery guide booklet and an art fair price list to print.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/exhibit-md"
+      },
+      "homepage": "https://isatimur.github.io/exhibit-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skills",
+        "art-fair",
+        "claude-code",
+        "claude-skill",
+        "exhibition",
+        "gallery",
+        "museum-labels",
+        "print"
+      ]
+    },
+    {
+      "name": "punchcard-md",
+      "description": "Give your agent your reward, get loyalty punch cards to print and cut.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/punchcard-md"
+      },
+      "homepage": "https://isatimur.github.io/punchcard-md/",
+      "category": "print-craft",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "loyalty-card",
+        "print",
+        "punch-card"
+      ]
+    },
+    {
+      "name": "cardgame-md",
+      "description": "Describe your card game, get a print-and-play deck with backs, rules and a box to fold.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/cardgame-md"
+      },
+      "homepage": "https://isatimur.github.io/cardgame-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "board-games",
+        "card-games",
+        "claude-code",
+        "claude-skill",
+        "game-design",
+        "print-and-play",
+        "tabletop"
+      ]
+    },
+    {
+      "name": "crossword-md",
+      "description": "Turn a list of words and clues into printable crosswords and word searches.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/crossword-md"
+      },
+      "homepage": "https://isatimur.github.io/crossword-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "crossword",
+        "print",
+        "puzzle",
+        "word-search"
+      ]
+    },
+    {
+      "name": "wordsearch-md",
+      "description": "Turn a word list into a printable word search puzzle, with an answer key.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/wordsearch-md"
+      },
+      "homepage": "https://isatimur.github.io/wordsearch-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "puzzle",
+        "word-search"
+      ]
+    },
+    {
+      "name": "bingo-md",
+      "description": "Turn a list of words or numbers into printable bingo cards, each one different.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/bingo-md"
+      },
+      "homepage": "https://isatimur.github.io/bingo-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "bingo",
+        "claude-code",
+        "claude-skill",
+        "games",
+        "pdf",
+        "print"
+      ]
+    },
+    {
+      "name": "bracket-md",
+      "description": "List the players and get a tournament bracket ready to print or fill in.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/bracket-md"
+      },
+      "homepage": "https://isatimur.github.io/bracket-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "sports",
+        "tournament-bracket"
+      ]
+    },
+    {
+      "name": "scoresheet-md",
+      "description": "Turn a short JSON file into printable score sheets for any game.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/scoresheet-md"
+      },
+      "homepage": "https://isatimur.github.io/scoresheet-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "games",
+        "pdf",
+        "print",
+        "scoresheet"
+      ]
+    },
+    {
+      "name": "sudoku-md",
+      "description": "Print a book of sudoku and logic puzzles, with solutions, from one small file.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/sudoku-md"
+      },
+      "homepage": "https://isatimur.github.io/sudoku-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "puzzle",
+        "sudoku"
+      ]
+    },
+    {
+      "name": "gameboard-md",
+      "description": "Design a printable board game from a list of spaces and rules.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/gameboard-md"
+      },
+      "homepage": "https://isatimur.github.io/gameboard-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "board-game",
+        "claude-code",
+        "claude-skill",
+        "game-design",
+        "printable"
+      ]
+    },
+    {
+      "name": "maze-md",
+      "description": "Ask for mazes, get printable puzzle pages with their solutions.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/maze-md"
+      },
+      "homepage": "https://isatimur.github.io/maze-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "maze",
+        "printable",
+        "puzzle",
+        "worksheet"
+      ]
+    },
+    {
+      "name": "nonogram-md",
+      "description": "Draw a picture in text, get a nonogram puzzle that reveals it.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/nonogram-md"
+      },
+      "homepage": "https://isatimur.github.io/nonogram-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "nonogram",
+        "picross",
+        "puzzle"
+      ]
+    },
+    {
+      "name": "quiz-md",
+      "description": "Write your questions, get a pub-quiz pack to print: team answer sheets, host cue cards, an answer key and a scoreboard.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/quiz-md"
+      },
+      "homepage": "https://isatimur.github.io/quiz-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "pub-quiz",
+        "quiz"
+      ]
+    },
+    {
+      "name": "escape-md",
+      "description": "Give your agent a story, get a printable escape-room kit for home.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/escape-md"
+      },
+      "homepage": "https://isatimur.github.io/escape-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "escape-room",
+        "printable",
+        "puzzles"
+      ]
+    },
+    {
+      "name": "hunt-md",
+      "description": "Give your agent a list of hiding places, get a printable treasure hunt: fold-and-hide clue cards, a host sheet, a score card and a certificate.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/hunt-md"
+      },
+      "homepage": "https://isatimur.github.io/hunt-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "scavenger-hunt",
+        "treasure-hunt"
+      ]
+    },
+    {
+      "name": "charsheet-md",
+      "description": "Describe your tabletop character, get a printable character sheet.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/charsheet-md"
+      },
+      "homepage": "https://isatimur.github.io/charsheet-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "character-sheet",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "printable",
+        "rpg",
+        "tabletop"
+      ]
+    },
+    {
+      "name": "lineup-md",
+      "description": "Give your agent the squad, get lineup cards and a formation sheet to print.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/lineup-md"
+      },
+      "homepage": "https://isatimur.github.io/lineup-md/",
+      "category": "games-puzzles",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "formation",
+        "lineup",
+        "printable",
+        "sports",
+        "team-sheet"
+      ]
+    },
+    {
+      "name": "itinerary-md",
+      "description": "Tell your agent about the trip, get a day-by-day itinerary: a printed booklet, a one-page summary, an offline phone page and an .ics calendar.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/itinerary-md"
+      },
+      "homepage": "https://isatimur.github.io/itinerary-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "ics",
+        "itinerary",
+        "time-zones",
+        "travel",
+        "trip-planner"
+      ]
+    },
+    {
+      "name": "timetable-md",
+      "description": "Turn a list of stops and times into a timetable people can read at a glance.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/timetable-md"
+      },
+      "homepage": "https://isatimur.github.io/timetable-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "schedule",
+        "timetable"
+      ]
+    },
+    {
+      "name": "timeline-md",
+      "description": "Describe your plan, get a Gantt, roadmap board, milestone strip or history timeline to print, present or put on the wall.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/timeline-md"
+      },
+      "homepage": "https://isatimur.github.io/timeline-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "gantt",
+        "print",
+        "project-management",
+        "roadmap",
+        "timeline"
+      ]
+    },
+    {
+      "name": "calendar-md",
+      "description": "Ask for a calendar or planner for any year and language, and print it.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/calendar-md"
+      },
+      "homepage": "https://isatimur.github.io/calendar-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "calendar",
+        "claude-code",
+        "claude-skill",
+        "i18n",
+        "planner",
+        "print",
+        "printable"
+      ]
+    },
+    {
+      "name": "planner-md",
+      "description": "Turn a short JSON file into a printable planner, from one week to a whole year.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/planner-md"
+      },
+      "homepage": "https://isatimur.github.io/planner-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "bullet-journal",
+        "claude-code",
+        "claude-skill",
+        "pdf",
+        "planner",
+        "print"
+      ]
+    },
+    {
+      "name": "checklist-md",
+      "description": "Turn a short JSON file into checklists clear enough to trust: print on A4, Letter, pocket or laminated cards, or tick on screen.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/checklist-md"
+      },
+      "homepage": "https://isatimur.github.io/checklist-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "checklist",
+        "claude-code",
+        "claude-skill",
+        "operations",
+        "pdf",
+        "print"
+      ]
+    },
+    {
+      "name": "workout-md",
+      "description": "Give your agent your training plan, get workout cards and a log to print.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/workout-md"
+      },
+      "homepage": "https://isatimur.github.io/workout-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "printable",
+        "training-log",
+        "workout"
+      ]
+    },
+    {
+      "name": "household-md",
+      "description": "Give your agent your household details, get a printed home binder: cover, tabbed pages, guest Wi-Fi card and fridge page.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/household-md"
+      },
+      "homepage": "https://isatimur.github.io/household-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "home-binder",
+        "household",
+        "printable"
+      ]
+    },
+    {
+      "name": "phrasebook-md",
+      "description": "Give your agent a trip and the phrases you need, get a pocket phrasebook: an A6 booklet imposed for duplex, a cheat sheet and flash cards.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/phrasebook-md"
+      },
+      "homepage": "https://isatimur.github.io/phrasebook-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "flashcards",
+        "phrasebook",
+        "print",
+        "travel"
+      ]
+    },
+    {
+      "name": "gardenplan-md",
+      "description": "Give your agent your beds and plants, get a to-scale planting plan, sowing calendar, seed list and plant labels.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/gardenplan-md"
+      },
+      "homepage": "https://isatimur.github.io/gardenplan-md/",
+      "category": "travel-time",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "garden-planner",
+        "gardening",
+        "planting-plan",
+        "sowing-calendar"
+      ]
+    },
+    {
+      "name": "bookcover-md",
+      "description": "Describe your book, get a print-ready KDP cover wrap with the right spine width, bleed and barcode area, plus a matching ebook cover.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/bookcover-md"
+      },
+      "homepage": "https://isatimur.github.io/bookcover-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "book-cover",
+        "claude-code",
+        "claude-skill",
+        "ebook",
+        "kdp",
+        "print",
+        "self-publishing"
+      ]
+    },
+    {
+      "name": "newsletter-md",
+      "description": "Give your agent this month's news, get a newsletter to print and an email that renders everywhere.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/newsletter-md"
+      },
+      "homepage": "https://isatimur.github.io/newsletter-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "email",
+        "html",
+        "newsletter"
+      ]
+    },
+    {
+      "name": "comic-md",
+      "description": "Write a comic script in Markdown and get lettered pages with panels and balloons.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/comic-md"
+      },
+      "homepage": "https://isatimur.github.io/comic-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "comics",
+        "lettering",
+        "markdown"
+      ]
+    },
+    {
+      "name": "storyboard-md",
+      "description": "Turn a shot list into storyboard sheets for film, ads and animation.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/storyboard-md"
+      },
+      "homepage": "https://isatimur.github.io/storyboard-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "film",
+        "print",
+        "storyboard",
+        "video"
+      ]
+    },
+    {
+      "name": "infographic-md",
+      "description": "Give your agent the numbers and the story, get an infographic for print and social media.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/infographic-md"
+      },
+      "homepage": "https://isatimur.github.io/infographic-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "charts",
+        "claude-code",
+        "claude-skill",
+        "data-visualization",
+        "infographic",
+        "svg"
+      ]
+    },
+    {
+      "name": "whitepaper-md",
+      "description": "Turn Markdown and a little JSON into a whitepaper that looks published: cover, contents with page numbers, charts, notes and references.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/whitepaper-md"
+      },
+      "homepage": "https://isatimur.github.io/whitepaper-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "markdown",
+        "pdf",
+        "report",
+        "whitepaper"
+      ]
+    },
+    {
+      "name": "songbook-md",
+      "description": "Paste your lyrics and chords (ChordPro), get clean chord sheets, a songbook and a phone view.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/songbook-md"
+      },
+      "homepage": "https://isatimur.github.io/songbook-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "chordpro",
+        "claude-code",
+        "claude-skill",
+        "guitar",
+        "music",
+        "print",
+        "songbook"
+      ]
+    },
+    {
+      "name": "fieldguide-md",
+      "description": "Turn notes on plants, birds or anything else into a pocket field guide.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/fieldguide-md"
+      },
+      "homepage": "https://isatimur.github.io/fieldguide-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "field-guide",
+        "nature",
+        "printable"
+      ]
+    },
+    {
+      "name": "changelog-md",
+      "description": "Turn a CHANGELOG.md into a release-notes page people enjoy reading: timeline page, feeds, one-page PDF and email snippet.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/changelog-md"
+      },
+      "homepage": "https://isatimur.github.io/changelog-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "changelog",
+        "claude-code",
+        "claude-skill",
+        "markdown",
+        "release-notes"
+      ]
+    },
+    {
+      "name": "manual-md",
+      "description": "Write steps in Markdown and get a quick-start guide or assembly manual.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/manual-md"
+      },
+      "homepage": "https://isatimur.github.io/manual-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "documentation",
+        "manual",
+        "printable"
+      ]
+    },
+    {
+      "name": "screenplay-md",
+      "description": "Write the scene in plain text, get a correctly formatted screenplay.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/screenplay-md"
+      },
+      "homepage": "https://isatimur.github.io/screenplay-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skill",
+        "agent-skills",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "fountain",
+        "screenplay"
+      ]
+    },
+    {
+      "name": "picturebook-md",
+      "description": "Give your agent a short story and pictures, get a print-ready picture book: interior with bleed, cover wrap with spine, reading view.",
+      "source": {
+        "source": "github",
+        "repo": "isatimur/picturebook-md"
+      },
+      "homepage": "https://isatimur.github.io/picturebook-md/",
+      "category": "writing-publishing",
+      "keywords": [
+        "agent-skills",
+        "childrens-books",
+        "claude-code",
+        "claude-skill",
+        "cli",
+        "html",
+        "picture-book",
+        "print-on-demand"
+      ]
+    }
+  ]
+}
