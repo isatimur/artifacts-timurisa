@@ -184,7 +184,7 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
 .skill-install .copy:hover{border-color:var(--spot-on-ink)}
 .skill-install .copy:hover .copy-state{background:var(--paper);color:var(--ink)}
 .more{padding:clamp(2.5rem,6vw,4rem) 0 1rem}
-/* marketplace: one ruled row per remote collection */
+/* marketplace: one ruled row per collection */
 .market .sub code{font:400 .85em var(--mono);white-space:nowrap}
 .market-list{list-style:none;margin:clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem);padding:0;border-top:2px solid var(--ink)}
 .market-item{display:grid;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #9aa0a8;min-width:0}

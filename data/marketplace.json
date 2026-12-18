@@ -14,7 +14,7 @@
   {
     "repo": "MengTo/Skills",
     "author": "Meng To",
-    "about": "Web craft: Three.js scenes, scroll storytelling, GSAP motion, game builds and a strong line against AI-looking design.",
+    "about": "Web craft: Three.js scenes, scroll storytelling, GSAP motion, game builds and rules to avoid generic AI design.",
     "picks": ["threejs", "gsap", "tailwindcss", "build-awwwards-quality-sites", "no-ai-design-slop", "design-first-ui-prompting", "cinematic-scroll-storytelling", "scroll-world-storytelling", "optimize-threejs-games", "optimize-web-animations", "ship-web-games", "iterate-until-verified", "codex-gpt-image-2-5-flare", "web-technique-to-skill"]
   },
   {

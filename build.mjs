@@ -1,5 +1,5 @@
 // Static catalogue build. Run: node build.mjs
-// Reads data/products.json + data/categories.json, copies public/ into dist/, writes the pages.
+// Reads data/products.json + data/categories.json + data/marketplace.json, copies public/ into dist/, writes the pages.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,7 +12,7 @@ const GH = 'https://github.com/isatimur'
 const products = JSON.parse(readFileSync(join(root, 'data/products.json'), 'utf8'))
 const categories = JSON.parse(readFileSync(join(root, 'data/categories.json'), 'utf8'))
 const byName = new Map(products.map((p) => [p.name, p]))
-// Skills by other authors that we use next to ours.
+// Skill collections by other authors that we use alongside ours.
 const market = JSON.parse(readFileSync(join(root, 'data/marketplace.json'), 'utf8'))
 
 // Every product sits in exactly one category.
@@ -23,6 +23,18 @@ for (const c of categories) for (const n of c.items) {
   seen.set(n, c)
 }
 for (const p of products) if (!seen.has(p.name)) throw new Error(`Product without category: ${p.name}`)
+
+// Every marketplace collection needs a GitHub owner/repo, an author, a summary and its picks.
+if (!market.length) throw new Error('Marketplace is empty')
+const marketSeen = new Set()
+for (const m of market) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(m.repo ?? '')) throw new Error(`Bad marketplace repo: ${m.repo}`)
+  if (marketSeen.has(m.repo)) throw new Error(`Marketplace repo twice: ${m.repo}`)
+  marketSeen.add(m.repo)
+  for (const k of ['author', 'about']) if (typeof m[k] !== 'string' || !m[k].trim()) throw new Error(`Marketplace ${m.repo} needs ${k}`)
+  if (!Array.isArray(m.picks) || !m.picks.length) throw new Error(`Marketplace ${m.repo} needs picks`)
+  if (m.picks.some((n) => typeof n !== 'string' || !n) || new Set(m.picks).size !== m.picks.length) throw new Error(`Marketplace ${m.repo} has a bad or repeated pick`)
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -80,6 +92,9 @@ const header = `<header class="top">
 <div class="ruler" aria-hidden="true"></div>
 `
 
+// Header for pages other than the index: the in-page anchors point back to the index.
+const subHeader = header.replace('href="#skills"', 'href="/#skills"').replace('href="#install"', 'href="/#install"')
+
 const footer = `<footer class="foot">
   <p>Made by <a href="https://timurisa.com">Timur Isachenko</a>. Source on <a href="${GH}">github.com/isatimur</a>. For agents: <a href="/llms.txt">llms.txt</a> and <a href="/skills.json">skills.json</a>.</p>
 </footer>
@@ -130,7 +145,7 @@ function skillPage(p) {
     `<meta name="twitter:image" content="${site}og.png">\n`
   ).replace(`${SITE}/og.png`, `${site}og.png`) + `<body>
 <a class="skip" href="#main">Skip to the skill</a>
-${header.replace('href="#skills"', 'href="/#skills"').replace('href="#install"', 'href="/#install"')}
+${subHeader}
 <main id="main" class="skill">
   <p class="crumb"><a href="/">All skills</a> / <a href="/#c=${c.slug}">${esc(c.name)}</a></p>
   <div class="skill-head">
@@ -258,19 +273,19 @@ ${footer}
 </html>
 `
 
-// Marketplace: remote skill sources by other authors, each with its install command and our picks.
+// Marketplace: skill collections by other authors, each with its install command and our picks.
 const marketPage = head(
   'Marketplace: skills by other authors | Artifacts',
-  `${market.length} skill collections by other authors that we use next to ours, each with one install command.`,
+  `${market.length} skill collections by other authors that we use alongside ours, each with one install command.`,
   '/marketplace'
 ) + `<body>
 <a class="skip" href="#main">Skip to the marketplace</a>
-${header.replace('href="#skills"', 'href="/#skills"').replace('href="#install"', 'href="/#install"')}
+${subHeader.replace('href="/marketplace"', 'href="/marketplace" aria-current="page"')}
 <main id="main" class="skill market">
   <p class="crumb"><a href="/">All skills</a> / Marketplace</p>
   <h1>Marketplace</h1>
-  <p class="lede">Skills by other authors that we use next to ours.</p>
-  <p class="sub">Each collection installs with one command. To add a single skill, put <code>--skill &lt;name&gt;</code> after the repository.</p>
+  <p class="lede">Skill collections by other authors that we use alongside ours.</p>
+  <p class="sub">Each collection installs with one command. To add one skill from it, add <code>--skill &lt;name&gt;</code> to the command.</p>
   <ul class="market-list">
 ${market.map((m) => `    <li class="market-item">
       <div>
@@ -291,7 +306,7 @@ ${footer}
 `
 
 const notFound = head('Page not found | Artifacts', 'This page does not exist.', '/404.html', '<meta name="robots" content="noindex">\n') + `<body>
-${header.replace('href="#skills"', 'href="/#skills"').replace('href="#install"', 'href="/#install"')}
+${subHeader}
 <main class="lost">
   <h1>This page is not here.</h1>
   <p>The link may be old, or mistyped. The catalogue lists all ${total} skills.</p>
