@@ -1,0 +1,50 @@
+[
+  {
+    "repo": "mattpocock/skills",
+    "author": "Matt Pocock",
+    "about": "An engineering workflow from idea to ship: interview the idea, write the spec, split it into tickets, build test-first, review.",
+    "picks": ["ask-matt", "grill-with-docs", "to-spec", "to-tickets", "implement", "tdd", "diagnosing-bugs", "codebase-design", "domain-modeling", "code-review", "handoff", "writing-for-agents", "resolving-merge-conflicts", "wayfinder", "prototype", "research"]
+  },
+  {
+    "repo": "heygen-com/hyperframes",
+    "author": "HeyGen",
+    "about": "HTML rendered to video, frame by frame. Launch films, explainers, captions, motion graphics and a Studio preview to edit in.",
+    "picks": ["hyperframes", "hyperframes-cli", "hyperframes-registry", "media-use", "embedded-captions", "captions-overlay", "product-launch-video", "pr-to-video", "music-to-video", "motion-graphics", "slideshow", "reverse-any-video", "style-sampling", "remotion-to-hyperframes"]
+  },
+  {
+    "repo": "MengTo/Skills",
+    "author": "Meng To",
+    "about": "Web craft: Three.js scenes, scroll storytelling, GSAP motion, game builds and a strong line against AI-looking design.",
+    "picks": ["threejs", "gsap", "tailwindcss", "build-awwwards-quality-sites", "no-ai-design-slop", "design-first-ui-prompting", "cinematic-scroll-storytelling", "scroll-world-storytelling", "optimize-threejs-games", "optimize-web-animations", "ship-web-games", "iterate-until-verified", "codex-gpt-image-2-5-flare", "web-technique-to-skill"]
+  },
+  {
+    "repo": "coreyhaines31/marketingskills",
+    "author": "Corey Haines",
+    "about": "Marketing for software products: positioning context, SEO audits, social posts and the psychology behind why people buy.",
+    "picks": ["product-marketing-context", "seo-audit", "social-content", "marketing-psychology"]
+  },
+  {
+    "repo": "pbakaus/impeccable",
+    "author": "Paul Bakaus",
+    "about": "Frontend design direction: critique, audit, polish and build interfaces with a clear point of view.",
+    "picks": ["impeccable"]
+  },
+  {
+    "repo": "tt-a1i/archify",
+    "author": "tt-a1i",
+    "about": "Architecture, sequence, data-flow and state diagrams as explorable HTML with inline SVG, plus a reviewer for them.",
+    "picks": ["archify", "archify-review"]
+  },
+  {
+    "repo": "neondatabase/agent-skills",
+    "author": "Neon",
+    "about": "Serverless Postgres on Neon: projects, branches, connections and queries.",
+    "picks": ["neon", "neon-postgres"]
+  },
+  {
+    "repo": "warpdotdev/common-skills",
+    "author": "Warp",
+    "about": "Grades your agent setup from real conversation history and drafts the skill edits that would fix what failed.",
+    "picks": ["skill-doctor"]
+  }
+]

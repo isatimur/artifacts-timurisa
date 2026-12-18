@@ -184,6 +184,21 @@ h1{font-size:clamp(3.1rem,11.5vw,6rem)}
 .skill-install .copy:hover{border-color:var(--spot-on-ink)}
 .skill-install .copy:hover .copy-state{background:var(--paper);color:var(--ink)}
 .more{padding:clamp(2.5rem,6vw,4rem) 0 1rem}
+/* marketplace: one ruled row per remote collection */
+.market .sub code{font:400 .85em var(--mono);white-space:nowrap}
+.market-list{list-style:none;margin:clamp(2rem,5vw,3rem) 0 clamp(2.5rem,6vw,4rem);padding:0;border-top:2px solid var(--ink)}
+.market-item{display:grid;gap:1rem;padding:1.5rem 0;border-bottom:1px solid #9aa0a8;min-width:0}
+.market-item h2{font-size:clamp(1.6rem,4vw,2.1rem);overflow-wrap:anywhere}
+.market-item h2 a{color:var(--ink);text-decoration:none}
+.market-item h2 a:hover{text-decoration:underline}
+.market-item p{margin:.4rem 0 0;max-width:40rem}
+.market-item .by{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-2)}
+.market-item .topics{margin-top:1rem}
+.market-item .copy{align-self:start;max-width:100%}
+.market-item .copy code{min-width:0}
+@media (min-width:900px){
+  .market-item{grid-template-columns:minmax(0,1fr) auto;gap:2.5rem}
+}
 .more .group-head p a{font-weight:600}
 @media (min-width:1040px){
   .skill-head{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:3.5rem}
