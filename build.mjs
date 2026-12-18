@@ -36,8 +36,7 @@ for (const m of market) {
   if (m.picks.some((n) => typeof n !== 'string' || !n) || new Set(m.picks).size !== m.picks.length) throw new Error(`Marketplace ${m.repo} has a bad or repeated pick`)
 }
 
-// This site is one Claude Code plugin marketplace for all products. Its manifest lives in the repo root
-// (for `/plugin marketplace add isatimur/artifacts-timurisa`) and on the site (for the URL form).
+// One Claude Code plugin marketplace for all products; its manifest is in the repo root and on the site.
 const MARKET_NAME = 'artifacts'
 const MARKET_REPO = 'isatimur/artifacts-timurisa'
 const marketAdd = `/plugin marketplace add ${MARKET_REPO}`
@@ -168,7 +167,7 @@ ${subHeader}
   <section class="install skill-install" aria-labelledby="install-h">
     <h2 id="install-h">Install ${esc(p.name)}</h2>
     <div class="install-grid">
-      ${box('Claude Code plugin', 'Add the Artifacts marketplace once. Then install the plugin from it.', `${marketAdd}\n${pluginInstall(p.name)}`, [marketAdd, pluginInstall(p.name)])}
+      ${box('Claude Code plugin', 'Add the Artifacts marketplace once. Then install the skill from it.', `${marketAdd}\n${pluginInstall(p.name)}`, [marketAdd, pluginInstall(p.name)])}
       ${box('skills.sh', 'Add the skill to any agent that reads skills.', `npx skills add isatimur/${p.name}`, ['npx skills add', `isatimur/${p.name}`])}
       ${box('Node CLI', 'Run it straight from GitHub. It has no dependencies.', `npx github:isatimur/${p.name} help`, [`npx github:isatimur/${p.name}`, 'help'])}
     </div>
@@ -297,7 +296,7 @@ ${subHeader.replace('href="/marketplace"', 'href="/marketplace" aria-current="pa
     <div class="install-grid">
       <article class="box"><h3>From GitHub</h3><p>Run in Claude Code. Then browse it with <code>/plugin</code>.</p>${copyBtn(marketAdd, MARKET_NAME, [marketAdd])}</article>
       <article class="box"><h3>Install a skill</h3><p>Swap in any skill name from the catalogue.</p>${copyBtn(pluginInstall('menu-md'), 'menu-md', [pluginInstall('menu-md')])}</article>
-      <article class="box"><h3>From the site</h3><p>The same manifest, served by this site.</p>${copyBtn(`/plugin marketplace add ${SITE}/marketplace.json`, MARKET_NAME, [`/plugin marketplace add ${SITE}/marketplace.json`])}</article>
+      <article class="box"><h3>From the site</h3><p>This site serves the same manifest.</p>${copyBtn(`/plugin marketplace add ${SITE}/marketplace.json`, MARKET_NAME, [`/plugin marketplace add ${SITE}/marketplace.json`])}</article>
     </div>
   </section>
   <h2 class="market-h">Collections by other authors</h2>
@@ -356,10 +355,17 @@ const pluginMarket = {
     }
   })),
 }
+for (const pl of pluginMarket.plugins) if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(pl.name) || !pl.description.trim()) throw new Error(`Bad plugin entry: ${pl.name}`)
 const pluginMarketJson = JSON.stringify(pluginMarket, null, 2) + '\n'
 writeFileSync(join(dist, 'marketplace.json'), pluginMarketJson)
-mkdirSync(join(root, '.claude-plugin'), { recursive: true })
-writeFileSync(join(root, '.claude-plugin/marketplace.json'), pluginMarketJson)
+// GitHub serves the committed root copy. Locally the build refreshes it; on Vercel a stale copy fails the deploy.
+const rootManifest = join(root, '.claude-plugin/marketplace.json')
+if (process.env.VERCEL) {
+  if (!existsSync(rootManifest) || readFileSync(rootManifest, 'utf8') !== pluginMarketJson) throw new Error('.claude-plugin/marketplace.json is stale: run node build.mjs and commit it')
+} else {
+  mkdirSync(join(root, '.claude-plugin'), { recursive: true })
+  writeFileSync(rootManifest, pluginMarketJson)
+}
 mkdirSync(join(dist, 'skill'), { recursive: true })
 for (const p of products) writeFileSync(join(dist, 'skill', `${p.name}.html`), skillPage(p))
 
@@ -391,7 +397,7 @@ The same list as JSON: ${SITE}/skills.json
 
 ${categories.map((c) => `## ${c.name}\n\n${c.items.map((n) => `- [${n}](https://isatimur.github.io/${n}/): ${tagline(byName.get(n))}`).join('\n')}`).join('\n\n')}
 
-## Marketplace: skills by other authors
+## Collections by other authors
 
 ${market.map((m) => `- [${m.repo}](https://github.com/${m.repo}) by ${m.author}: ${m.about} Install: \`npx skills add ${m.repo}\``).join('\n')}
 `
